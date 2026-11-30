@@ -9,7 +9,7 @@ describe('pie de página', () => {
     assert.ok(site.ok, site.output);
   });
 
-  test('todas las páginas muestran el email y el link a Instagram de la configuración', () => {
+  test('todas las páginas muestran íconos con link al email y a Instagram de la configuración', () => {
     const paginas = site.pages();
     assert.ok(paginas.length >= 3);
     for (const path of paginas) {
@@ -17,7 +17,10 @@ describe('pie de página', () => {
       assert.ok(footer, `${path} no tiene pie`);
       const hrefs = footer.querySelectorAll('a').map((a) => a.getAttribute('href'));
       assert.ok(hrefs.includes('mailto:contacto@example.com'), `${path}: falta el email en ${hrefs}`);
-      assert.match(footer.text, /contacto@example\.com/);
+      const etiquetas = footer.querySelectorAll('a').map((a) => a.getAttribute('aria-label'));
+      assert.ok(etiquetas.some((e) => /contacto@example\.com/.test(e)), `${path}: el link de email no nombra la dirección`);
+      assert.ok(etiquetas.some((e) => /Instagram/.test(e)), `${path}: el link de Instagram no tiene nombre accesible`);
+      assert.equal(footer.querySelectorAll('svg').length, 2, `${path}: faltan los íconos`);
       assert.ok(hrefs.includes('https://www.instagram.com/mjbalbi.arte/'), `${path}: falta Instagram en ${hrefs}`);
     }
   });
