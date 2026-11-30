@@ -56,8 +56,7 @@ const datos: [string, string][] = [
       <div class="descripcion">
         <Content />
       </div>
-      <p class="precio">Consultar precio</p>
-      <a class="consulta" href={consulta.href}>{consulta.texto}</a>
+      <a class="consulta" href={consulta}>Consultar precio</a>
     </div>
   </article>
 </Base>
@@ -98,15 +97,10 @@ const datos: [string, string][] = [
     margin: 0;
   }
 
-  .precio {
-    font-family: var(--fuente-titulos);
-    font-size: 1.125rem;
-  }
-
   .consulta {
     justify-self: start;
-    padding: 0.75rem 1.25rem;
-    border-radius: 2px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
     background: var(--color-acento);
     color: var(--color-fondo);
     text-decoration: none;

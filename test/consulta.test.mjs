@@ -25,16 +25,22 @@ describe('Consulta por email', () => {
     assert.ok(site.ok, site.output);
   });
 
-  test('una Obra Disponible invita a consultar por esa obra, con el título en el asunto', () => {
+  test('el único botón de la ficha es "Consultar precio"', () => {
+    const page = site.page('/obras/atardecer-en-el-rio/');
+    assert.equal(page.querySelectorAll('main a.consulta').length, 1);
+    assert.doesNotMatch(page.querySelector('main').text, /Consultar por/);
+  });
+
+  test('una Obra Disponible consulta por esa obra, con el título en el asunto', () => {
     const c = consulta(site.page('/obras/atardecer-en-el-rio/'));
-    assert.equal(c.texto, 'Consultar por esta obra');
+    assert.equal(c.texto, 'Consultar precio');
     assert.equal(c.para, 'contacto@example.com');
     assert.match(c.asunto, /Atardecer en el río/);
   });
 
-  test('una Obra Vendida invita a consultar por obras similares, referenciando la Obra', () => {
+  test('una Obra Vendida consulta por obras similares, referenciando la Obra', () => {
     const c = consulta(site.page('/obras/sin-titulo-01/'));
-    assert.equal(c.texto, 'Consultar por obras similares');
+    assert.equal(c.texto, 'Consultar precio');
     assert.equal(c.para, 'contacto@example.com');
     assert.match(c.asunto, /similares/i);
     assert.match(c.asunto, /Sin título/);
@@ -56,9 +62,10 @@ describe('Consulta por email', () => {
       assert.ok(reservada.ok, reservada.output);
     });
 
-    test('una Obra Reservada invita a consultar por esa obra', () => {
+    test('una Obra Reservada consulta por esa obra', () => {
       const c = consulta(reservada.page('/obras/manana-y-niebla/'));
-      assert.equal(c.texto, 'Consultar por esta obra');
+      assert.equal(c.texto, 'Consultar precio');
+      assert.match(c.asunto, /Consulta por la obra/);
     });
 
     test('el asunto llega entero y bien codificado', () => {
