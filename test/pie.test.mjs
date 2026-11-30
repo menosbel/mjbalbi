@@ -24,4 +24,30 @@ describe('pie de página', () => {
       assert.ok(hrefs.includes('https://www.instagram.com/mjbalbi.arte/'), `${path}: falta Instagram en ${hrefs}`);
     }
   });
+
+  test('enlaza a las páginas del sitio', () => {
+    for (const path of site.pages()) {
+      const links = site
+        .page(path)
+        .querySelectorAll('footer nav a')
+        .map((a) => [a.text.trim(), a.getAttribute('href')]);
+      assert.deepEqual(
+        links,
+        [
+          ['Inicio', '/mjbalbi/'],
+          ['Obras', '/mjbalbi/obras/'],
+          ['Sobre mí', '/mjbalbi/sobre-mi/'],
+        ],
+        path,
+      );
+    }
+  });
+
+  test('muestra el copyright con el año actual', () => {
+    const anio = new Date().getFullYear();
+    for (const path of site.pages()) {
+      const texto = site.page(path).querySelector('footer').text.replace(/\s+/g, ' ');
+      assert.ok(texto.includes(`© ${anio} María Julia Balbi`), `${path}: falta el copyright en "${texto}"`);
+    }
+  });
 });

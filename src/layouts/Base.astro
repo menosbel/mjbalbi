@@ -28,6 +28,9 @@ const secciones = [
   { texto: 'Obras', href: url('/obras/') },
   { texto: 'Sobre mí', href: url('/sobre-mi/') },
 ];
+const seccionesPie = [{ texto: 'Inicio', href: url('/') }, ...secciones];
+// Año del build: se actualiza en cada publicación.
+const anio = new Date().getFullYear();
 ---
 
 <!doctype html>
@@ -56,24 +59,36 @@ const secciones = [
       <slot />
     </main>
     <footer class="contenedor pie">
-      <a href={mailto()} aria-label={`Email: ${siteConfig.email}`} title={siteConfig.email}>
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
-          <rect x="3" y="5" width="18" height="14" rx="2" />
-          <path d="m3 7 9 6 9-6" />
-        </svg>
-      </a>
-      <a
-        href={urlInstagram()}
-        rel="me"
-        aria-label={`Instagram: @${siteConfig.instagram}`}
-        title={`@${siteConfig.instagram}`}
-      >
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
-          <rect x="3" y="3" width="18" height="18" rx="5" />
-          <circle cx="12" cy="12" r="4" />
-          <circle cx="17.5" cy="6.5" r="0.75" class="relleno" />
-        </svg>
-      </a>
+      <div class="redes">
+        <a href={mailto()} aria-label={`Email: ${siteConfig.email}`} title={siteConfig.email}>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m3 7 9 6 9-6" />
+          </svg>
+        </a>
+        <a
+          href={urlInstagram()}
+          rel="me"
+          aria-label={`Instagram: @${siteConfig.instagram}`}
+          title={`@${siteConfig.instagram}`}
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="0.75" class="relleno" />
+          </svg>
+        </a>
+      </div>
+      <nav aria-label="Pie">
+        {
+          seccionesPie.map(({ texto, href }) => (
+            <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+              {texto}
+            </a>
+          ))
+        }
+      </nav>
+      <p class="copyright">Todas las obras © {anio} {siteConfig.artista}</p>
     </footer>
   </body>
 </html>
@@ -109,16 +124,37 @@ const secciones = [
 
   .pie {
     display: flex;
-    flex-wrap: wrap;
-    gap: 1.25rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
     padding-block: 2rem;
+    text-align: center;
     border-top: 1px solid color-mix(in srgb, var(--color-secundario) 30%, transparent);
     font-size: 0.9375rem;
+  }
+
+  .pie .redes,
+  .pie nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.25rem;
   }
 
   .pie a {
     display: inline-flex;
     color: var(--color-texto);
+    text-decoration: none;
+  }
+
+  .pie nav a[aria-current='page'] {
+    color: var(--color-acento);
+  }
+
+  .copyright {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--color-secundario);
   }
 
   .pie a:hover,
