@@ -9,7 +9,7 @@ describe('navegación del encabezado', () => {
     assert.ok(site.ok, site.output);
   });
 
-  test('cada página enlaza al inicio (con el nombre de la artista), a Obras y a Sobre mí', () => {
+  test('cada página enlaza al inicio (con el nombre de la artista), a Obras, a Sobre mí y a Contacto', () => {
     for (const path of site.pages()) {
       const links = site
         .page(path)
@@ -21,6 +21,7 @@ describe('navegación del encabezado', () => {
           ['María Julia Balbi', '/mjbalbi/'],
           ['Obras', '/mjbalbi/obras/'],
           ['Sobre mí', '/mjbalbi/sobre-mi/'],
+          ['Contacto', '/mjbalbi/contacto/'],
         ],
         path,
       );
@@ -31,6 +32,7 @@ describe('navegación del encabezado', () => {
     const actual = (path) => site.page(path).querySelector('header [aria-current="page"]')?.text.trim();
     assert.equal(actual('/obras/'), 'Obras');
     assert.equal(actual('/sobre-mi/'), 'Sobre mí');
+    assert.equal(actual('/contacto/'), 'Contacto');
     assert.equal(actual('/'), undefined);
   });
 });

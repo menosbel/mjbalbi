@@ -37,6 +37,7 @@ describe('pie de página', () => {
           ['Inicio', '/mjbalbi/'],
           ['Obras', '/mjbalbi/obras/'],
           ['Sobre mí', '/mjbalbi/sobre-mi/'],
+          ['Contacto', '/mjbalbi/contacto/'],
         ],
         path,
       );

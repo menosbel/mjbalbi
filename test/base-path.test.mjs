@@ -24,9 +24,10 @@ for (const base of ['/mjbalbi', '']) {
       assert.ok(site.ok, site.output);
     });
 
-    test('genera el inicio, la galería con sus vistas filtradas, una página por Obra y Sobre mí', () => {
+    test('genera el inicio, la galería con sus vistas filtradas, una página por Obra, Sobre mí y Contacto', () => {
       assert.deepEqual(site.pages(), [
         '/',
+        '/contacto/',
         '/obras/',
         '/obras/atardecer-en-el-rio/',
         '/obras/sin-titulo-01/',

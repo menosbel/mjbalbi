@@ -1,0 +1,63 @@
+---
+// Contacto: invitación a escribir y los datos de contacto de la artista (email
+// e Instagram, de site.config.mjs).
+import { siteConfig } from '../../site.config.mjs';
+import Base from '../layouts/Base.astro';
+import { mailto } from '../lib/consulta';
+import { urlInstagram } from '../lib/urls';
+---
+
+<Base title="Contacto" description={`Cómo contactar a ${siteConfig.artista}: email e Instagram.`}>
+  <section class="contacto">
+    <h1>Contacto</h1>
+    <p class="invitacion">
+      Si querés saber más sobre mi obra, consultar precios o encargar un trabajo, escribime.
+    </p>
+    <ul class="medios">
+      <li>
+        <span class="medio">Email</span>
+        <a href={mailto()}>{siteConfig.email}</a>
+      </li>
+      <li>
+        <span class="medio">Instagram</span>
+        <a href={urlInstagram()} rel="me">@{siteConfig.instagram}</a>
+      </li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .contacto {
+    max-width: 40rem;
+    padding-block: 2rem 4rem;
+  }
+
+  .invitacion {
+    margin: 0 0 2rem;
+    font-family: var(--fuente-titulos);
+    font-size: clamp(1.25rem, 3vw, 1.625rem);
+    line-height: 1.35;
+  }
+
+  .medios {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .medios li {
+    display: grid;
+    gap: 0.125rem;
+  }
+
+  .medio {
+    font-size: 0.875rem;
+    color: var(--color-secundario);
+  }
+
+  .medios a {
+    font-size: 1.125rem;
+  }
+</style>
