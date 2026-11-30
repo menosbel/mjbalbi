@@ -28,6 +28,7 @@ const apartados = trayectoria
   description={`Biografía, statement y trayectoria de ${siteConfig.artista}: formación, exposiciones y premios.`}
 >
   <PersonaJsonLd />
+  <div class="sobre-mi">
   <h1>Sobre mí</h1>
   {Biografia && <Biografia />}
   {
@@ -57,9 +58,15 @@ const apartados = trayectoria
       </section>
     )
   }
+  </div>
 </Base>
 
 <style>
+  /* Aire entre el texto, el encabezado y el pie. */
+  .sobre-mi {
+    padding-block: clamp(3rem, 10vh, 6rem);
+  }
+
   .trayectoria ul {
     list-style: none;
     padding: 0;
