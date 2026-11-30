@@ -5,6 +5,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, isAbsolute, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stripVTControlCharacters } from 'node:util';
 import { parse } from 'node-html-parser';
 
 const root = resolve(fileURLToPath(import.meta.url), '../..');
@@ -55,7 +56,8 @@ function run(cmd, args, env) {
     child.stdout.on('data', (d) => (output += d));
     child.stderr.on('data', (d) => (output += d));
     child.on('error', fail);
-    child.on('close', (code) => done({ code, output }));
+    // En CI Astro colorea la salida (códigos ANSI) y las aserciones esperan texto plano.
+    child.on('close', (code) => done({ code, output: stripVTControlCharacters(output) }));
   });
 }
 
