@@ -1,41 +1,162 @@
 ---
-// Inicio: presentación breve de la artista (contenido/sobre-mi/presentacion.md)
-// y las Obras Destacadas, con el formato y el orden de la galería.
+// Inicio: la portada (una Obra a pantalla completa con la presentación de la
+// artista encima, contenido/sobre-mi/presentacion.md) y las Obras Destacadas,
+// con el formato y el orden de la galería. La obra de la portada se elige con
+// `portada: <slug>` en el frontmatter de presentacion.md; sin portada, la
+// presentación va como texto sobre el fondo hueso.
 import { getCollection, getEntry, render } from 'astro:content';
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PersonaJsonLd from '../components/PersonaJsonLd.astro';
 import GrillaObras from '../components/GrillaObras.astro';
 import { siteConfig } from '../../site.config.mjs';
+import { anchosResponsivos } from '../lib/imagenes';
 import { ordenGaleria } from '../lib/orden';
-import { url } from '../lib/urls';
+import { url, urlObra } from '../lib/urls';
 
 const presentacion = await getEntry('sobreMi', 'presentacion');
 const Presentacion = presentacion ? (await render(presentacion)).Content : undefined;
+const obraPortada = presentacion?.data.portada ? await getEntry(presentacion.data.portada) : undefined;
+const fotoPortada = obraPortada?.data.fotos[0];
 const destacadas = ordenGaleria(await getCollection('obras', (o) => o.data.destacada));
 ---
 
-<Base>
+<Base portada={Boolean(fotoPortada)}>
   <PersonaJsonLd />
-  <h1>{siteConfig.artista}</h1>
   {
-    Presentacion && (
-      <div class="presentacion">
-        <Presentacion />
+    obraPortada && fotoPortada ? (
+      <section class="portada">
+        <Picture
+          class="portada-foto"
+          src={fotoPortada.src}
+          alt={fotoPortada.alt}
+          widths={anchosResponsivos(fotoPortada, [800, 1280, 1920], 2560)}
+          sizes="100vw"
+          formats={['webp']}
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="contenedor portada-texto">
+          <h1 class="visualmente-oculto">{siteConfig.artista}</h1>
+          {Presentacion && (
+            <div class="presentacion">
+              <Presentacion />
+            </div>
+          )}
+          <a class="portada-obra" href={urlObra(obraPortada.id)}>
+            {obraPortada.data.titulo}
+          </a>
+        </div>
+      </section>
+    ) : (
+      <div class="sin-portada">
+        <h1 class="visualmente-oculto">{siteConfig.artista}</h1>
+        {Presentacion && (
+          <div class="presentacion">
+            <Presentacion />
+          </div>
+        )}
       </div>
     )
   }
-  {
-    destacadas.length > 0 && (
-      <section class="destacadas" aria-label="Obras destacadas">
-        <GrillaObras obras={destacadas} />
-      </section>
-    )
-  }
-  <p class="ver-todas"><a href={url('/obras/')}>Ver todas las obras</a></p>
+  <div class:list={{ contenedor: Boolean(fotoPortada) }}>
+    {
+      destacadas.length > 0 && (
+        <section class="destacadas" aria-label="Obras destacadas">
+          <GrillaObras obras={destacadas} primeraInmediata={!fotoPortada} />
+        </section>
+      )
+    }
+    <p class="ver-todas"><a href={url('/obras/')}>Ver todas las obras</a></p>
+  </div>
 </Base>
 
 <style>
-  .presentacion {
+  /* El nombre ya está en el encabezado: el h1 queda para lectores de pantalla y buscadores. */
+  .visualmente-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Portada: la obra ocupa toda la pantalla; el texto va abajo, sobre un degradé
+     oscuro que lo hace legible sobre cualquier pintura. */
+  .portada {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin-block-end: 3rem;
+    overflow: hidden;
+    background: #2a2622;
+    color: #fff;
+  }
+
+  .portada :global(.portada-foto) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .portada::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.15) 45%, transparent 70%),
+      linear-gradient(to bottom, rgb(0 0 0 / 0.35), transparent 25%);
+    pointer-events: none;
+  }
+
+  .portada-texto {
+    position: relative;
+    z-index: 1;
+    padding-block: 3rem;
+    text-shadow: 0 1px 12px rgb(0 0 0 / 0.35);
+  }
+
+  .portada .presentacion {
+    max-width: 38rem;
+    font-family: var(--fuente-titulos);
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    line-height: 1.25;
+  }
+
+  .portada .presentacion :global(p) {
+    margin: 0;
+  }
+
+  .portada-obra {
+    display: inline-block;
+    margin-block-start: 1.5rem;
+    color: #fff;
+    font-size: 0.875rem;
+    font-style: italic;
+    text-decoration: none;
+    opacity: 0.85;
+  }
+
+  .portada-obra:hover,
+  .portada-obra:focus-visible {
+    text-decoration: underline;
+    opacity: 1;
+  }
+
+  .portada-obra:focus-visible {
+    outline-color: #fff;
+  }
+
+  .sin-portada .presentacion {
     max-width: 40rem;
     margin-block-end: 2.5rem;
     font-size: 1.125rem;

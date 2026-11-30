@@ -2,22 +2,25 @@
 // La grilla de Obras de la galería, el inicio y las páginas de Serie: 1 columna
 // en el celular, 2 desde 36rem, 3 desde 64rem. `obras` ya viene en el orden de
 // la galería. Solo la foto de la primera tarjeta se carga enseguida: en esas
-// páginas la grilla es lo único con imágenes.
+// páginas la grilla es lo único con imágenes (salvo el inicio con portada, que
+// pasa `primeraInmediata={false}`).
 import type { CollectionEntry } from 'astro:content';
 import TarjetaObra from './TarjetaObra.astro';
 
 interface Props {
   obras: CollectionEntry<'obras'>[];
+  /** false cuando hay otra imagen antes de la grilla que se carga primero. */
+  primeraInmediata?: boolean;
 }
 
-const { obras } = Astro.props;
+const { obras, primeraInmediata = true } = Astro.props;
 ---
 
 <ul class="galeria">
   {
     obras.map((obra, i) => (
       <li>
-        <TarjetaObra obra={obra} eager={i === 0} />
+        <TarjetaObra obra={obra} eager={primeraInmediata && i === 0} />
       </li>
     ))
   }

@@ -31,6 +31,20 @@ describe('inicio /', () => {
     const parrafos = main.querySelectorAll('.presentacion p').map((p) => p.text.trim());
     assert.deepEqual(parrafos, ['Pinta paisajes del litoral con óleo y pastel.']);
   });
+
+  test('la portada muestra la Obra elegida en presentacion.md, con la presentación encima y un link a la obra', () => {
+    const portada = main.querySelector('.portada');
+    assert.ok(portada, 'no hay portada');
+    assert.equal(portada.querySelector('img')?.getAttribute('alt'), 'Foto de Garza');
+    assert.ok(portada.querySelector('.presentacion'), 'la presentación no está sobre la portada');
+    assert.equal(portada.querySelector('a.portada-obra')?.getAttribute('href'), '/mjbalbi/obras/garza/');
+  });
+
+  test('el nombre de la artista es el h1, oculto a la vista (ya está en el encabezado)', () => {
+    const h1 = main.querySelector('h1');
+    assert.equal(h1?.text.trim(), 'María Julia Balbi');
+    assert.ok(h1.classList.contains('visualmente-oculto'));
+  });
 });
 
 describe('inicio / sin Destacadas', () => {
@@ -39,6 +53,10 @@ describe('inicio / sin Destacadas', () => {
     const site = await buildSite('obras-validas');
     assert.ok(site.ok, site.output);
     main = site.page('/').querySelector('main');
+  });
+
+  test('sin portada elegida, no hay imagen de portada', () => {
+    assert.equal(main.querySelector('.portada'), null);
   });
 
   test('se genera sin una sección de Destacadas vacía, y con el link a la galería', () => {

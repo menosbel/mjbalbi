@@ -1,3 +1,5 @@
-[TEXTO DE EJEMPLO: reemplazar por la presentación real, que se muestra en el inicio.]
+---
+portada: obra-23
+---
 
-Dos o tres líneas que presentan a la artista y su pintura.
+Me inspira lo que me conmueve e inquieta. Deseo que mi obra emocione, provoque, interpele.

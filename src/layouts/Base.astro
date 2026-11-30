@@ -20,9 +20,15 @@ interface Props {
   type?: string;
   /** Datos estructurados schema.org (JSON-LD): un objeto o una lista. */
   jsonLd?: object | object[];
+  /**
+   * true cuando la página empieza con una imagen a todo el ancho (el inicio con
+   * portada): el encabezado va encima de la imagen, en blanco, y <main> no limita
+   * el ancho; la página usa .contenedor donde lo necesite.
+   */
+  portada?: boolean;
 }
 
-const { title, description = siteConfig.descripcion, image, type, jsonLd } = Astro.props;
+const { title, description = siteConfig.descripcion, image, type, jsonLd, portada = false } = Astro.props;
 const fullTitle = title ? `${title} · ${siteConfig.artista}` : siteConfig.artista;
 const secciones = [
   { texto: 'Obras', href: url('/obras/') },
@@ -43,7 +49,7 @@ const anio = new Date().getFullYear();
     <Analitica />
   </head>
   <body>
-    <header class="contenedor encabezado">
+    <header class:list={['contenedor', 'encabezado', { 'sobre-portada': portada }]}>
       <a class="nombre" href={url('/')}>{siteConfig.artista}</a>
       <nav aria-label="Principal">
         {
@@ -55,7 +61,7 @@ const anio = new Date().getFullYear();
         }
       </nav>
     </header>
-    <main class="contenedor">
+    <main class:list={{ contenedor: !portada }}>
       <slot />
     </main>
     <footer class="contenedor pie">
@@ -120,6 +126,28 @@ const anio = new Date().getFullYear();
 
   nav a[aria-current='page'] {
     color: var(--color-acento);
+  }
+
+  .sobre-portada {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    z-index: 1;
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.45);
+  }
+
+  .sobre-portada a {
+    color: #fff;
+  }
+
+  .sobre-portada a:hover,
+  .sobre-portada a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .sobre-portada a:focus-visible {
+    outline-color: #fff;
   }
 
   .pie {
