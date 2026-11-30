@@ -49,17 +49,19 @@ const anio = new Date().getFullYear();
     <Analitica />
   </head>
   <body>
-    <header class:list={['contenedor', 'encabezado', { 'sobre-portada': portada }]}>
-      <a class="nombre" href={url('/')}>{siteConfig.artista}</a>
-      <nav aria-label="Principal">
-        {
-          secciones.map(({ texto, href }) => (
-            <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
-              {texto}
-            </a>
-          ))
-        }
-      </nav>
+    <header class:list={['encabezado', { 'sobre-portada': portada }]}>
+      <div class="contenedor encabezado-interior">
+        <a class="nombre" href={url('/')}>{siteConfig.artista}</a>
+        <nav aria-label="Principal">
+          {
+            secciones.map(({ texto, href }) => (
+              <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+                {texto}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
     </header>
     <main class:list={{ contenedor: !portada }}>
       <slot />
@@ -99,8 +101,30 @@ const anio = new Date().getFullYear();
   </body>
 </html>
 
+<script>
+  // Inicio con portada: el encabezado va transparente sobre la obra y toma el
+  // fondo hueso cuando la portada deja de verse detrás de él.
+  const encabezado = document.querySelector<HTMLElement>('.sobre-portada');
+  const portada = document.querySelector('.portada');
+  if (encabezado && portada) {
+    new IntersectionObserver(
+      ([entrada]) => encabezado.classList.toggle('con-fondo', !entrada.isIntersecting),
+      { rootMargin: `-${encabezado.offsetHeight}px 0px 0px 0px` },
+    ).observe(portada);
+  }
+</script>
+
 <style>
+  /* El encabezado queda siempre visible arriba, al hacer scroll. */
   .encabezado {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-fondo);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--color-secundario) 20%, transparent);
+  }
+
+  .encabezado-interior {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -128,25 +152,33 @@ const anio = new Date().getFullYear();
     color: var(--color-acento);
   }
 
+  /* Sobre la portada: fijo, transparente y en blanco; con la clase con-fondo
+     (la pone el script de abajo) vuelve al fondo hueso. */
   .sobre-portada {
-    position: absolute;
+    position: fixed;
     inset-inline: 0;
-    top: 0;
-    z-index: 1;
+    transition:
+      background-color 0.3s,
+      box-shadow 0.3s;
+  }
+
+  .sobre-portada:not(.con-fondo) {
+    background: transparent;
+    box-shadow: none;
     text-shadow: 0 1px 8px rgb(0 0 0 / 0.45);
   }
 
-  .sobre-portada a {
+  .sobre-portada:not(.con-fondo) a {
     color: #fff;
   }
 
-  .sobre-portada a:hover,
-  .sobre-portada a:focus-visible {
+  .sobre-portada:not(.con-fondo) a:hover,
+  .sobre-portada:not(.con-fondo) a:focus-visible {
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
 
-  .sobre-portada a:focus-visible {
+  .sobre-portada:not(.con-fondo) a:focus-visible {
     outline-color: #fff;
   }
 

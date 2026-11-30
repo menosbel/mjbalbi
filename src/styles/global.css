@@ -26,6 +26,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* Que el encabezado fijo no tape lo que se enfoca o a lo que lleva un ancla. */
+  scroll-padding-top: 5rem;
 }
 
 body {
