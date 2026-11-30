@@ -10,8 +10,10 @@ describe('Contacto /contacto/', () => {
     main = site.page('/contacto/').querySelector('main');
   });
 
-  test('invita a escribir', () => {
-    assert.equal(main.querySelector('h1')?.text.trim(), 'Contacto');
+  test('invita a escribir; el h1 "Contacto" queda oculto a la vista', () => {
+    const h1 = main.querySelector('h1');
+    assert.equal(h1?.text.trim(), 'Contacto');
+    assert.ok(h1.classList.contains('visualmente-oculto'));
     assert.match(
       main.text.replace(/\s+/g, ' '),
       /Si querés saber más sobre mi obra, consultar precios o encargar un trabajo, escribime\./,
