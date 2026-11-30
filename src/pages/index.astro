@@ -80,7 +80,7 @@ const destacadas = ordenGaleria(await getCollection('obras', (o) => o.data.desta
     align-items: flex-end;
     min-height: 100vh;
     min-height: 100svh;
-    margin-block-end: 3rem;
+    margin-block-end: clamp(3rem, 10vh, 6rem);
     overflow: hidden;
     background: #2a2622;
     color: #fff;
@@ -143,6 +143,11 @@ const destacadas = ordenGaleria(await getCollection('obras', (o) => o.data.desta
     outline-color: #fff;
   }
 
+  /* Aire entre el contenido, el encabezado y el pie, como en Sobre mí. */
+  .sin-portada {
+    padding-block-start: clamp(3rem, 10vh, 6rem);
+  }
+
   .sin-portada .presentacion {
     max-width: 40rem;
     margin-block-end: 2.5rem;
@@ -150,6 +155,6 @@ const destacadas = ordenGaleria(await getCollection('obras', (o) => o.data.desta
   }
 
   .ver-todas {
-    margin-block: 2rem 3rem;
+    margin-block: 2rem clamp(3rem, 10vh, 6rem);
   }
 </style>
