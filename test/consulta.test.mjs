@@ -34,14 +34,14 @@ describe('Consulta por email', () => {
   test('una Obra Disponible consulta por esa obra, con el título en el asunto', () => {
     const c = consulta(site.page('/obras/atardecer-en-el-rio/'));
     assert.equal(c.texto, 'Consultar precio');
-    assert.equal(c.para, 'contacto@example.com');
+    assert.equal(c.para, 'balbij@gmail.com');
     assert.match(c.asunto, /Atardecer en el río/);
   });
 
   test('una Obra Vendida consulta por obras similares, referenciando la Obra', () => {
     const c = consulta(site.page('/obras/sin-titulo-01/'));
     assert.equal(c.texto, 'Consultar precio');
-    assert.equal(c.para, 'contacto@example.com');
+    assert.equal(c.para, 'balbij@gmail.com');
     assert.match(c.asunto, /similares/i);
     assert.match(c.asunto, /Sin título/);
   });

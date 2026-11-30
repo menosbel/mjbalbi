@@ -16,9 +16,9 @@ describe('pie de página', () => {
       const footer = site.page(path).querySelector('footer');
       assert.ok(footer, `${path} no tiene pie`);
       const hrefs = footer.querySelectorAll('a').map((a) => a.getAttribute('href'));
-      assert.ok(hrefs.includes('mailto:contacto@example.com'), `${path}: falta el email en ${hrefs}`);
+      assert.ok(hrefs.includes('mailto:balbij@gmail.com'), `${path}: falta el email en ${hrefs}`);
       const etiquetas = footer.querySelectorAll('a').map((a) => a.getAttribute('aria-label'));
-      assert.ok(etiquetas.some((e) => /contacto@example\.com/.test(e)), `${path}: el link de email no nombra la dirección`);
+      assert.ok(etiquetas.some((e) => /balbij@gmail\.com/.test(e)), `${path}: el link de email no nombra la dirección`);
       assert.ok(etiquetas.some((e) => /Instagram/.test(e)), `${path}: el link de Instagram no tiene nombre accesible`);
       assert.equal(footer.querySelectorAll('svg').length, 2, `${path}: faltan los íconos`);
       assert.ok(hrefs.includes('https://www.instagram.com/mjbalbi.arte/'), `${path}: falta Instagram en ${hrefs}`);

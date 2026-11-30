@@ -23,7 +23,7 @@ describe('Contacto /contacto/', () => {
   test('muestra el email y el Instagram de la artista, con sus links', () => {
     const links = main.querySelectorAll('a').map((a) => [a.text.trim(), a.getAttribute('href')]);
     assert.deepEqual(links, [
-      ['contacto@example.com', 'mailto:contacto@example.com'],
+      ['balbij@gmail.com', 'mailto:balbij@gmail.com'],
       ['@mjbalbi.arte', 'https://www.instagram.com/mjbalbi.arte/'],
     ]);
   });

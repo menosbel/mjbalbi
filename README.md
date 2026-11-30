@@ -40,8 +40,7 @@ contenido. Algunos valores se pueden pisar con variables de entorno (`SITE_URL`,
 
 También están ahí el email de la artista (`email`) y su usuario de Instagram
 (`instagram`), que usan el botón de **Consulta** de cada **Obra** y el pie de todas
-las páginas. **Pendiente:** el email es un placeholder (`contacto@example.com`,
-marcado con un TODO) hasta tener el real; hay que reemplazarlo antes de publicar.
+las páginas.
 
 ## Cargar una Obra
 
