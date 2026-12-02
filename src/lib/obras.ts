@@ -39,13 +39,10 @@ const formatNumero = (n: number) => n.toLocaleString('es-AR');
 export const formatSoporte = (soporte: string) => soporte.charAt(0).toLocaleUpperCase('es') + soporte.slice(1);
 
 interface ObraConDatos {
-  data: { tecnica: Tecnica; serie?: { id: string } };
+  data: { serie?: { id: string } };
 }
 
 /** Las Obras de una Serie, en el mismo orden en que vienen. */
 export const obrasDeSerie = <T extends ObraConDatos>(obras: readonly T[], serie: string) =>
   obras.filter((o) => o.data.serie?.id === serie);
 
-/** Las Técnicas con al menos una Obra, en el orden de TECNICAS. */
-export const tecnicasConObras = (obras: readonly ObraConDatos[]) =>
-  TECNICAS.filter((t) => obras.some((o) => o.data.tecnica === t));

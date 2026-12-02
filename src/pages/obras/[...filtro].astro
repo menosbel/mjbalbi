@@ -1,0 +1,43 @@
+---
+// Vista filtrada de la galería: las Obras de una combinación de Técnica, Estado
+// y Serie (/obras/tecnica/oleo/estado/disponible/). Se genera una por cada
+// combinación con alguna Obra. (La página de la Serie, con su texto, es /series/<slug>/.)
+import { getCollection } from 'astro:content';
+import Galeria from '../../components/Galeria.astro';
+import Base from '../../layouts/Base.astro';
+import {
+  encabezadoSeleccion,
+  filtrarObras,
+  filtrosGaleria,
+  rutaSeleccion,
+  seleccionesConObras,
+  tituloSeleccion,
+} from '../../lib/filtros';
+import { ordenGaleria } from '../../lib/orden';
+import { siteConfig } from '../../../site.config.mjs';
+import { urlSerie } from '../../lib/urls';
+
+export async function getStaticPaths() {
+  const selecciones = await seleccionesConObras(await getCollection('obras'));
+  return selecciones.map((seleccion) => ({ params: { filtro: rutaSeleccion(seleccion) }, props: { seleccion } }));
+}
+
+const { seleccion } = Astro.props;
+const todas = ordenGaleria(await getCollection('obras'));
+const filtros = await filtrosGaleria(todas, seleccion);
+const obras = filtrarObras(todas, seleccion);
+const serie = seleccion.serie ? (await getCollection('series')).find((s) => s.id === seleccion.serie) : undefined;
+const titulo = tituloSeleccion(seleccion, serie);
+---
+
+<Base title={titulo} description={`${titulo}, de ${siteConfig.artista}.`} image={obras[0]?.data.fotos[0]}>
+  <Galeria obras={obras} filtros={filtros} titulo={encabezadoSeleccion(seleccion)}>
+    {serie && <p class="sobre-serie"><a href={urlSerie(serie.id)}>Sobre la serie {serie.data.nombre}</a></p>}
+  </Galeria>
+</Base>
+
+<style>
+  .sobre-serie {
+    margin: 0 0 2rem;
+  }
+</style>

@@ -1,36 +1,57 @@
 ---
-// La galería de Obras (GrillaObras) con su título y sus filtros por Técnica y Serie. La usan
+// La galería de Obras (GrillaObras) con su título y sus filtros combinables, agrupados en
+// Técnica, Estado y Serie. Un filtro elegido se marca y su link lo quita; uno que dejaría
+// la galería vacía se muestra apagado, sin link. La usan
 // /obras/ (todas) y las vistas filtradas; `obras` ya viene filtrada y en el orden de la galería.
 // Lo que la página ponga como hijo va entre los filtros y la grilla.
 import type { CollectionEntry } from 'astro:content';
 import GrillaObras from './GrillaObras.astro';
-import type { Filtro } from '../lib/filtros';
+import type { FiltrosGaleria } from '../lib/filtros';
 
 interface Props {
   obras: CollectionEntry<'obras'>[];
-  filtros: Filtro[];
+  filtros: FiltrosGaleria;
   /** El h1 de la página. */
   titulo?: string;
 }
 
 const { obras, filtros, titulo = 'Obras' } = Astro.props;
-const actual = Astro.url.pathname;
 ---
 
 <div class="galeria">
   <h1>{titulo}</h1>
   <nav class="filtros" aria-label="Filtrar obras">
-    <ul>
-      {
-        filtros.map((f) => (
-          <li>
-            <a href={f.href} aria-current={f.href === actual ? 'page' : undefined}>
-              {f.texto}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <p class="todas">
+      <a href={filtros.todas.href} aria-current={filtros.todas.activo ? 'page' : undefined}>
+        {filtros.todas.texto}
+      </a>
+    </p>
+    {
+      filtros.grupos.map((g) => (
+        <div class="grupo">
+          <p class="rotulo" id={`filtros-${g.id}`}>
+            {g.titulo}
+          </p>
+          <ul aria-labelledby={`filtros-${g.id}`}>
+            {g.filtros.map((f) => (
+              <li>
+                {f.activo ? (
+                  <a href={f.href} aria-current="true">
+                    {f.texto}
+                    <span aria-hidden="true"> ×</span>
+                    <span class="visualmente-oculto"> (quitar filtro)</span>
+                  </a>
+                ) : f.href ? (
+                  <a href={f.href}>{f.texto}</a>
+                ) : (
+                  <span class="sin-obras">{f.texto}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
   </nav>
   <slot />
   <div class="obras">
@@ -44,16 +65,37 @@ const actual = Astro.url.pathname;
     padding-top: clamp(2rem, 6vh, 4rem);
   }
 
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem 2rem;
+    margin: 0 0 2rem;
+  }
+
+  .filtros .todas {
+    margin: 0;
+  }
+
+  .rotulo {
+    margin: 0 0 0.35rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-tenue);
+  }
+
   .filtros ul {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin: 0 0 2rem;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .filtros a {
+  .filtros a,
+  .sin-obras {
     display: inline-block;
     padding: 0.35rem 0.85rem;
     border: 1px solid var(--color-secundario);
@@ -73,9 +115,16 @@ const actual = Astro.url.pathname;
     outline-offset: 2px;
   }
 
-  .filtros a[aria-current='page'] {
+  .filtros a[aria-current] {
     background: var(--color-secundario);
     color: var(--color-fondo);
+  }
+
+  /* Combinado con los filtros elegidos no quedaría ninguna Obra. */
+  .sin-obras {
+    border-color: var(--color-tenue);
+    border-style: dashed;
+    color: var(--color-tenue);
   }
 
   .obras {

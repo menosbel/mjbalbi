@@ -104,6 +104,7 @@ describe('carga de imágenes: solo la primera de cada página es inmediata', () 
   for (const ruta of [
     '/obras/',
     '/obras/tecnica/oleo/',
+    '/obras/estado/disponible/',
     '/obras/serie/marinas/',
     '/series/marinas/',
     '/obras/faro/',

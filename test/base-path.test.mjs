@@ -30,9 +30,13 @@ for (const base of ['/mjbalbi', '']) {
         '/contacto/',
         '/obras/',
         '/obras/atardecer-en-el-rio/',
+        '/obras/estado/disponible/',
+        '/obras/estado/vendida/',
         '/obras/sin-titulo-01/',
         '/obras/tecnica/oleo/',
+        '/obras/tecnica/oleo/estado/disponible/',
         '/obras/tecnica/pastel/',
+        '/obras/tecnica/pastel/estado/vendida/',
         '/sobre-mi/',
       ]);
     });
