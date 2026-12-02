@@ -23,6 +23,5 @@ const titulo = `Obras en ${tecnica}`;
 ---
 
 <Base title={titulo} description={`Obras de ${siteConfig.artista} pintadas en ${tecnica}.`} image={obras[0]?.data.fotos[0]}>
-  <h1>{titulo}</h1>
-  <Galeria obras={obras} filtros={filtros} />
+  <Galeria obras={obras} filtros={filtros} titulo={titulo} />
 </Base>

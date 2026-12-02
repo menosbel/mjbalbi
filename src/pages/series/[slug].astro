@@ -34,7 +34,9 @@ const obras = obrasDeSerie(ordenGaleria(await getCollection('obras')), serie.id)
 </Base>
 
 <style>
+  /* Aire entre el encabezado del sitio y el título, como en la galería. */
   .serie {
+    padding-top: clamp(2rem, 6vh, 4rem);
     padding-bottom: 3rem;
   }
 

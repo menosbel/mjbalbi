@@ -23,7 +23,13 @@ const titulo = `Obras de la Serie ${serie.data.nombre}`;
 ---
 
 <Base title={titulo} description={`Las obras de ${siteConfig.artista} en la Serie ${serie.data.nombre}.`} image={obras[0]?.data.fotos[0]}>
-  <h1>{titulo}</h1>
-  <p class="sobre-serie"><a href={urlSerie(serie.id)}>Sobre la Serie {serie.data.nombre}</a></p>
-  <Galeria obras={obras} filtros={filtros} />
+  <Galeria obras={obras} filtros={filtros}>
+    <p class="sobre-serie"><a href={urlSerie(serie.id)}>Sobre la serie {serie.data.nombre}</a></p>
+  </Galeria>
 </Base>
+
+<style>
+  .sobre-serie {
+    margin: 0 0 2rem;
+  }
+</style>

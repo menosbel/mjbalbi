@@ -1,6 +1,7 @@
 ---
-// La galería de Obras (GrillaObras) con sus filtros por Técnica y Serie. La usan /obras/ (todas)
-// y las vistas filtradas; `obras` ya viene filtrada y en el orden de la galería.
+// La galería de Obras (GrillaObras) con su título y sus filtros por Técnica y Serie. La usan
+// /obras/ (todas) y las vistas filtradas; `obras` ya viene filtrada y en el orden de la galería.
+// Lo que la página ponga como hijo va entre los filtros y la grilla.
 import type { CollectionEntry } from 'astro:content';
 import GrillaObras from './GrillaObras.astro';
 import type { Filtro } from '../lib/filtros';
@@ -8,30 +9,41 @@ import type { Filtro } from '../lib/filtros';
 interface Props {
   obras: CollectionEntry<'obras'>[];
   filtros: Filtro[];
+  /** El h1 de la página. */
+  titulo?: string;
 }
 
-const { obras, filtros } = Astro.props;
+const { obras, filtros, titulo = 'Obras' } = Astro.props;
 const actual = Astro.url.pathname;
 ---
 
-<nav class="filtros" aria-label="Filtrar obras">
-  <ul>
-    {
-      filtros.map((f) => (
-        <li>
-          <a href={f.href} aria-current={f.href === actual ? 'page' : undefined}>
-            {f.texto}
-          </a>
-        </li>
-      ))
-    }
-  </ul>
-</nav>
-<div class="obras">
-  <GrillaObras obras={obras} />
+<div class="galeria">
+  <h1>{titulo}</h1>
+  <nav class="filtros" aria-label="Filtrar obras">
+    <ul>
+      {
+        filtros.map((f) => (
+          <li>
+            <a href={f.href} aria-current={f.href === actual ? 'page' : undefined}>
+              {f.texto}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <slot />
+  <div class="obras">
+    <GrillaObras obras={obras} />
+  </div>
 </div>
 
 <style>
+  /* Aire entre el encabezado del sitio y el título. */
+  .galeria {
+    padding-top: clamp(2rem, 6vh, 4rem);
+  }
+
   .filtros ul {
     display: flex;
     flex-wrap: wrap;
