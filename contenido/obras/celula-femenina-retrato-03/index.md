@@ -12,5 +12,5 @@ soporte: lienzo negro
 año: 2026
 enmarcada: false
 estado: disponible
-destacada: true
+destacada: false
 ---
