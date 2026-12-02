@@ -57,10 +57,10 @@ describe('galería /obras/', () => {
     assert.deepEqual(titulos, ['Atardecer en el río', 'Sin título']);
   });
 
-  test('en el celular la grilla es de una columna y crece en pantallas más anchas', () => {
-    const galeria = reglasCss(site, page).filter((r) => /\.galeria\b/.test(r.selector) && /grid-template-columns/.test(r.cuerpo));
+  test('en el celular el mosaico es de una columna y crece en pantallas más anchas', () => {
+    const galeria = reglasCss(site, page).filter((r) => /\.galeria\b/.test(r.selector) && /column-count/.test(r.cuerpo));
     const base = galeria.find((r) => r.media === null);
-    assert.match(base?.cuerpo ?? '', /grid-template-columns:\s*1fr/);
+    assert.match(base?.cuerpo ?? '', /column-count:\s*1\b/);
     // Astro minifies `(min-width: 36rem)` to `(width>=36rem)`.
     assert.ok(galeria.some((r) => /min-width|width\s*>=/.test(r.media ?? '')), 'la grilla no cambia en pantallas anchas');
     for (const img of items(page).map((li) => li.querySelector('img'))) {

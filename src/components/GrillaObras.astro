@@ -1,9 +1,10 @@
 ---
-// La grilla de Obras de la galería, el inicio y las páginas de Serie: 1 columna
-// en el celular, 2 desde 36rem, 3 desde 64rem. `obras` ya viene en el orden de
-// la galería. Solo la foto de la primera tarjeta se carga enseguida: en esas
-// páginas la grilla es lo único con imágenes (salvo el inicio con portada, que
-// pasa `primeraInmediata={false}`).
+// La grilla de Obras de la galería, el inicio y las páginas de Serie: un mosaico
+// (masonry) de columnas donde cada foto conserva su proporción; 1 columna en el
+// celular y 2 desde 36rem. El orden de la galería se lee de arriba abajo, columna
+// por columna. `obras` ya viene en el orden de la galería. Solo la foto de la primera tarjeta
+// se carga enseguida: en esas páginas la grilla es lo único con imágenes (salvo
+// el inicio con portada, que pasa `primeraInmediata={false}`).
 import type { CollectionEntry } from 'astro:content';
 import TarjetaObra from './TarjetaObra.astro';
 
@@ -28,23 +29,21 @@ const { obras, primeraInmediata = true } = Astro.props;
 
 <style>
   .galeria {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2rem 1.5rem;
+    column-count: 1;
+    column-gap: 1.25rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  @media (min-width: 36rem) {
-    .galeria {
-      grid-template-columns: repeat(2, 1fr);
-    }
+  .galeria > li {
+    break-inside: avoid;
+    margin-block-end: 1.25rem;
   }
 
-  @media (min-width: 64rem) {
+  @media (min-width: 36rem) {
     .galeria {
-      grid-template-columns: repeat(3, 1fr);
+      column-count: 2;
     }
   }
 </style>

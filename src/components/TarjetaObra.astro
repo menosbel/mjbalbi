@@ -1,7 +1,8 @@
 ---
-// Una Obra en una grilla (galería, Serie, inicio): un figure con la foto principal
-// y, como figcaption, el título y el Estado; todo dentro de un link a su página.
-// Va dentro de un <li>.
+// Una Obra en el mosaico (galería, Serie, inicio): un figure con la foto principal
+// en su proporción original y, como figcaption, el título y el Estado; todo dentro
+// de un link a su página. Con mouse, el figcaption aparece sobre la foto al pasar
+// por encima; en pantallas táctiles va debajo. Va dentro de un <li>.
 import type { CollectionEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
 import EtiquetaEstado from './EtiquetaEstado.astro';
@@ -17,11 +18,11 @@ interface Props {
 const { obra, eager = false } = Astro.props;
 const { titulo, fotos, estado } = obra.data;
 const [foto] = fotos;
-// Columnas de la grilla: 1 en el celular, 2 desde 36rem, 3 desde 64rem.
-const SIZES = '(min-width: 64rem) 33vw, (min-width: 36rem) 50vw, 100vw';
-const ANCHOS = [360, 480, 800];
-// Una tarjeta nunca ocupa más de un tercio de una pantalla ancha.
-const ANCHO_MAXIMO = 1200;
+// Columnas del mosaico: 1 en el celular, 2 desde 36rem.
+const SIZES = '(min-width: 36rem) 50vw, 100vw';
+const ANCHOS = [360, 480, 800, 1200];
+// Una tarjeta nunca ocupa más de la mitad de una pantalla ancha.
+const ANCHO_MAXIMO = 1600;
 ---
 
 <a class="tarjeta" href={urlObra(obra.id)}>
@@ -44,22 +45,28 @@ const ANCHO_MAXIMO = 1200;
 
 <style>
   .tarjeta {
+    display: block;
     color: inherit;
     text-decoration: none;
   }
 
-  figure,
-  figcaption {
-    display: grid;
-    gap: 0.5rem;
+  figure {
+    position: relative;
     margin: 0;
   }
 
   .tarjeta :global(img) {
+    display: block;
     width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
+    height: auto;
     background: #eee9e0;
+  }
+
+  figcaption {
+    display: grid;
+    gap: 0.35rem;
+    justify-items: start;
+    padding-block-start: 0.5rem;
   }
 
   h2 {
@@ -67,8 +74,42 @@ const ANCHO_MAXIMO = 1200;
     font-size: 1.25rem;
   }
 
-  .tarjeta:hover h2 {
+  .tarjeta:hover h2,
+  .tarjeta:focus-visible h2 {
     text-decoration: underline;
     text-underline-offset: 0.15em;
+  }
+
+  /* Con mouse: solo la foto; título y Estado aparecen encima al pasar o enfocar. */
+  @media (hover: hover) {
+    figcaption {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 2.5rem 1rem 1rem;
+      background: linear-gradient(to top, rgb(0 0 0 / 0.6), transparent);
+      color: #fff;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .tarjeta:hover figcaption,
+    .tarjeta:focus-visible figcaption {
+      opacity: 1;
+    }
+
+    figcaption :global(.estado) {
+      color: #fff;
+    }
+
+    .tarjeta:hover h2,
+    .tarjeta:focus-visible h2 {
+      text-decoration: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    figcaption {
+      transition: none;
+    }
   }
 </style>
