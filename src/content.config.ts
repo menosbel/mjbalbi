@@ -52,16 +52,25 @@ const antecedente = z.object({
 
 // Textos de la página Sobre mí: `sobre-mi/biografia.md`, `sobre-mi/statement.md`
 // y `sobre-mi/trayectoria.md`. Cada uno se identifica por el nombre del archivo.
-// La Trayectoria va en el frontmatter de trayectoria.md. `sobre-mi/presentacion.md`
+// La Trayectoria va en el frontmatter de trayectoria.md; el de biografia.md puede
+// traer la foto de la artista y una bajada que va a su lado. `sobre-mi/presentacion.md`
 // es el texto del inicio; su `portada` (el slug de una Obra) elige la obra de fondo.
 const sobreMi = defineCollection({
   loader: glob({ pattern: '*.md', base: contentDir('sobre-mi') }),
-  schema: z.object({
-    portada: reference('obras').optional(),
-    formacion: z.array(antecedente).default([]),
-    exposiciones: z.array(antecedente).default([]),
-    premios: z.array(antecedente).default([]),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      portada: reference('obras').optional(),
+      foto: z
+        .object({
+          src: image(),
+          alt: z.string().trim().min(1, 'La foto necesita texto alternativo (alt)'),
+        })
+        .optional(),
+      bajada: z.string().trim().min(1).optional(),
+      formacion: z.array(antecedente).default([]),
+      exposiciones: z.array(antecedente).default([]),
+      premios: z.array(antecedente).default([]),
+    }),
 });
 
 export const collections = { obras, series, sobreMi };

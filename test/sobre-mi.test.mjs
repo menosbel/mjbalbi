@@ -17,6 +17,22 @@ describe('página Sobre mí', () => {
     assert.ok(parrafos.includes('Vive y trabaja en Buenos Aires.'));
   });
 
+  test('el h1 "Sobre mí" queda oculto a la vista', () => {
+    const h1 = main.querySelector('h1');
+    assert.equal(h1?.text.trim(), 'Sobre mí');
+    assert.ok(h1.classList.contains('visualmente-oculto'));
+  });
+
+  test('muestra la foto de la artista con la bajada a su derecha', () => {
+    const retrato = main.querySelector('.retrato');
+    assert.ok(retrato, 'falta el retrato');
+    const [foto, bajada] = retrato.childNodes.filter((n) => n.nodeType === 1);
+    assert.equal(bajada.text.trim(), 'Artista plástica basada en Rosario');
+    const img = foto.querySelector('img');
+    assert.ok(img, 'falta la foto');
+    assert.equal(img.getAttribute('alt'), 'Retrato de la artista');
+  });
+
   test('muestra el Statement en su propia sección', () => {
     const seccion = seccionTitulada(main, 'Statement');
     assert.equal(seccion.querySelector('p').text.trim(), 'Pinto lo que queda de un paisaje cuando ya me fui.');

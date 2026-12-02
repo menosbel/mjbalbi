@@ -111,7 +111,18 @@ el build falla.
 
 La página `/sobre-mi/` se arma con tres archivos de `contenido/sobre-mi/`:
 
-- `biografia.md`: la biografía, en Markdown.
+- `biografia.md`: la biografía, en Markdown. En el frontmatter puede llevar la foto
+  de la artista (se ve redonda) y una bajada que va a su derecha:
+
+  ```md
+  ---
+  foto:
+    src: ./maria-julia-balbi.jpg
+    alt: María Julia Balbi
+  bajada: Artista plástica basada en Buenos Aires, Argentina
+  ---
+  ```
+
 - `statement.md`: el **Statement**, en Markdown.
 - `trayectoria.md`: la **Trayectoria**, en el frontmatter, separada en formación,
   exposiciones y premios (cada lista es opcional):
@@ -130,7 +141,8 @@ premios:
 ---
 ```
 
-Dentro de esos textos no se usan títulos de nivel 1 (`#`): la página ya tiene el suyo.
+Dentro de esos textos no se usan títulos de nivel 1 (`#`): la página ya tiene el suyo
+(oculto a la vista, para lectores de pantalla y buscadores).
 
 ## Inicio
 
