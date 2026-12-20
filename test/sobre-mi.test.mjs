@@ -33,6 +33,11 @@ describe('página Sobre mí', () => {
     assert.equal(img.getAttribute('alt'), 'Retrato de la artista');
   });
 
+  test('muestra la Biografía en su propia sección', () => {
+    const seccion = seccionTitulada(main, 'Biografía');
+    assert.equal(seccion.querySelector('p').text.trim(), 'Nació en Rosario y pinta desde chica.');
+  });
+
   test('muestra el Statement en su propia sección', () => {
     const seccion = seccionTitulada(main, 'Statement');
     assert.equal(seccion.querySelector('p').text.trim(), 'Pinto lo que queda de un paisaje cuando ya me fui.');
