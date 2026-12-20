@@ -18,11 +18,11 @@ interface Props {
 const { obra, eager = false } = Astro.props;
 const { titulo, fotos, estado } = obra.data;
 const [foto] = fotos;
-// Columnas del mosaico: 1 en el celular, 2 desde 36rem.
-const SIZES = '(min-width: 36rem) 50vw, 100vw';
+// Columnas del mosaico: 1 en el celular, 2 desde 36rem, 3 desde 64rem.
+const SIZES = '(min-width: 64rem) 33vw, (min-width: 36rem) 50vw, 100vw';
 const ANCHOS = [360, 480, 800, 1200];
-// Una tarjeta nunca ocupa más de la mitad de una pantalla ancha.
-const ANCHO_MAXIMO = 1600;
+// Una tarjeta nunca ocupa más de un tercio de una pantalla ancha.
+const ANCHO_MAXIMO = 1200;
 ---
 
 <a class="tarjeta" href={urlObra(obra.id)}>

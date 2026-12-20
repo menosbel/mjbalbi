@@ -1,7 +1,7 @@
 ---
 // La grilla de Obras de la galería, el inicio y las páginas de Serie: un mosaico
 // (masonry) de columnas donde cada foto conserva su proporción; 1 columna en el
-// celular y 2 desde 36rem. El orden de la galería se lee de arriba abajo, columna
+// celular, 2 desde 36rem y 3 desde 64rem. El orden de la galería se lee de arriba abajo, columna
 // por columna. `obras` ya viene en el orden de la galería. Solo la foto de la primera tarjeta
 // se carga enseguida: en esas páginas la grilla es lo único con imágenes (salvo
 // el inicio con portada, que pasa `primeraInmediata={false}`).
@@ -44,6 +44,12 @@ const { obras, primeraInmediata = true } = Astro.props;
   @media (min-width: 36rem) {
     .galeria {
       column-count: 2;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .galeria {
+      column-count: 3;
     }
   }
 </style>
