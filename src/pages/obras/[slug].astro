@@ -4,7 +4,7 @@ import EtiquetaEstado from '../../components/EtiquetaEstado.astro';
 import FotosObra from '../../components/FotosObra.astro';
 import Base from '../../layouts/Base.astro';
 import { consultaObra } from '../../lib/consulta';
-import { ETIQUETA_TECNICA, formatMedidas, formatSoporte } from '../../lib/obras';
+import { ETIQUETA_TECNICA, formatMedidas } from '../../lib/obras';
 import { seoObra } from '../../lib/seo';
 import { urlSerie } from '../../lib/urls';
 
@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 }
 
 const { obra } = Astro.props;
-const { titulo, fotos, medidas, tecnica, soporte, año, enmarcada, estado } = obra.data;
+const { titulo, fotos, medidas, tecnica, año, enmarcada, estado } = obra.data;
 const { Content } = await render(obra);
 const serie = obra.data.serie && (await getEntry(obra.data.serie));
 // Astro solo avisa de una referencia rota; que falle el build.
@@ -26,7 +26,6 @@ const consulta = consultaObra(titulo, estado);
 const datos: [string, string][] = [
   ['Medidas', formatMedidas(medidas)],
   ['Técnica', ETIQUETA_TECNICA[tecnica]],
-  ...(soporte ? [['Soporte', formatSoporte(soporte)] as [string, string]] : []),
   ['Año', String(año)],
   ...(enmarcada !== undefined ? [['Enmarcada', enmarcada ? 'Sí' : 'No'] as [string, string]] : []),
 ];

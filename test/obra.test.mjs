@@ -38,11 +38,10 @@ describe('página de una Obra', () => {
       assert.equal(page.querySelector('h1')?.text.trim(), 'Atardecer en el río');
     });
 
-    test('muestra medidas, Técnica, Soporte, año y si está enmarcada', () => {
+    test('muestra medidas, Técnica, año y si está enmarcada', () => {
       assert.deepEqual(datos(page), {
         Medidas: '60 × 80 × 3 cm',
         Técnica: 'Óleo',
-        Soporte: 'Lienzo',
         Año: '2024',
         Enmarcada: 'Sí',
       });
@@ -114,7 +113,7 @@ describe('página de una Obra', () => {
       assert.equal(page.querySelector('h1')?.text.trim(), 'Sin título');
     });
 
-    test('muestra solo alto × ancho y omite Soporte y enmarcada', () => {
+    test('muestra solo alto × ancho y omite enmarcada', () => {
       assert.deepEqual(datos(page), {
         Medidas: '30 × 30 cm',
         Técnica: 'Pastel',
