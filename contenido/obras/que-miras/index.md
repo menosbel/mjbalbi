@@ -1,8 +1,8 @@
 ---
-titulo: "Qué Mirás?"
+titulo: "¿Qué Mirás?"
 fotos:
   - src: ./que-miras.jpg
-    alt: "Qué Mirás?, óleo sobre tela"
+    alt: "¿Qué Mirás?, óleo sobre tela"
 medidas:
   alto: 20
   ancho: 20

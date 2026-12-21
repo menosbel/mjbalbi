@@ -16,4 +16,4 @@ enmarcada: false
 destacada: true
 ---
 
-Esta obra habla de sufrimiento, desesperanza, hasta desesperación. La Mujer está agobiada, desfalleciendo, al borde de sus fuerzas. Sin embargo, su cuerpo, en especial su manos, se adivinan fuertes, capaces de vencer la angustia que la oprime.
+Esta obra habla de sufrimiento, desesperanza, hasta desesperación. La Mujer está agobiada, desfalleciendo, al borde de sus fuerzas. Sin embargo, su cuerpo, en especial sus manos, se adivinan fuertes, capaces de vencer la angustia que la oprime.

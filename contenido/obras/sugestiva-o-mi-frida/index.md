@@ -15,4 +15,4 @@ enmarcada: false
 destacada: true
 ---
 
-Esta obra representa el prototipo de Mujer que atrae, capta la atención del espectador de una manera sutil y delicada. Seduce casi sin proponérselo. También me inspiró la obra de Frida Khalo, una artista singular que admiro porque fue genuina y fiel a su propia esencia.
+Esta obra representa el prototipo de Mujer que atrae, capta la atención del espectador de una manera sutil y delicada. Seduce casi sin proponérselo. También me inspiró la obra de Frida Kahlo, una artista singular que admiro porque fue genuina y fiel a su propia esencia.

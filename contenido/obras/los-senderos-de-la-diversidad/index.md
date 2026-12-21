@@ -15,4 +15,4 @@ enmarcada: false
 destacada: false
 ---
 
-Lo que me motivó a realizar esta obra fue el reciclaje de tapas de cartón. Las pinté de negro, dibujé y pinté formas condiferentes reglas al azar y fue entonces que empecé a distinguir facciones de rostros.
+Lo que me motivó a realizar esta obra fue el reciclaje de tapas de cartón. Las pinté de negro, dibujé y pinté formas con diferentes reglas al azar y fue entonces que empecé a distinguir facciones de rostros.
