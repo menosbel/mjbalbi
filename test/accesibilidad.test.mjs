@@ -58,7 +58,8 @@ describe('contraste', () => {
         }
       });
 
-      test('Disponible usa el acento; Reservada y Vendida un color más tenue que el secundario, sin opacidad', () => {
+      // La etiqueta de Estado solo está en la galería, no en la ficha de la Obra.
+      test('Disponible usa el acento; Reservada y Vendida un color más tenue que el secundario, sin opacidad', { skip: ruta !== '/obras/' }, () => {
         assert.match(declaraciones(reglas, '.estado-disponible'), /color:\s*var\(--color-acento\)/);
         for (const estado of ['reservada', 'vendida']) {
           const cuerpo = declaraciones(reglas, `.estado-${estado}`);
@@ -104,7 +105,6 @@ describe('carga de imágenes: solo la primera de cada página es inmediata', () 
   for (const ruta of [
     '/obras/',
     '/obras/tecnica/oleo/',
-    '/obras/estado/disponible/',
     '/obras/serie/marinas/',
     '/series/marinas/',
     '/obras/faro/',

@@ -51,8 +51,9 @@ describe('página de una Obra', () => {
       assert.match(page.querySelector('main').text, /el agua se vuelve cobre/);
     });
 
-    test('muestra la etiqueta de su Estado', () => {
-      assert.equal(page.querySelector('main .estado')?.text.trim(), 'Disponible');
+    test('no muestra su Estado', () => {
+      assert.equal(page.querySelector('main .estado'), null);
+      assert.doesNotMatch(page.querySelector('main').text, /Disponible/);
     });
 
     test('muestra todas las fotos, la principal primero, con su texto alternativo', () => {
@@ -121,8 +122,8 @@ describe('página de una Obra', () => {
       });
     });
 
-    test('muestra la etiqueta Vendida y "Consultar precio"', () => {
-      assert.equal(page.querySelector('main .estado')?.text.trim(), 'Vendida');
+    test('no muestra que está Vendida, pero sí "Consultar precio"', () => {
+      assert.equal(page.querySelector('main .estado'), null);
       assert.match(page.querySelector('main').text, /Consultar precio/);
     });
   });

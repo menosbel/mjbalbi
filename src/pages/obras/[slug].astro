@@ -1,6 +1,5 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
-import EtiquetaEstado from '../../components/EtiquetaEstado.astro';
 import FotosObra from '../../components/FotosObra.astro';
 import Base from '../../layouts/Base.astro';
 import { consultaObra } from '../../lib/consulta';
@@ -41,7 +40,6 @@ const datos: [string, string][] = [
           Serie <a href={urlSerie(serie.id)}>{serie.data.nombre}</a>
         </p>
       )}
-      <EtiquetaEstado estado={estado} />
       <dl>
         {
           datos.map(([termino, valor]) => (
