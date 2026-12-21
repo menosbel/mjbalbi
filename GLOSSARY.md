@@ -11,7 +11,7 @@ Una pintura original de María Julia Balbi, presentada con foto, título, medida
 _Evitar_: Pintura, cuadro, pieza, producto
 
 **Técnica**:
-El medio con que está pintada una **Obra**: óleo, acrílico o pastel.
+El medio con que está hecha una **Obra**: óleo, acrílico, pastel, carbonilla, marcador, etc. Puede combinar varios ("acrílico, óleo").
 _Evitar_: Material, categoría
 
 **Soporte**:
@@ -37,19 +37,6 @@ Los antecedentes verificables de la artista: formación, exposiciones y premios.
 _Evitar_: CV, currículum
 
 ### Venta
-
-**Estado**:
-La situación comercial de una **Obra**: **Disponible**, **Reservada** o **Vendida**.
-_Evitar_: Stock, disponibilidad
-
-**Disponible**:
-**Estado** de una **Obra** que se puede comprar.
-
-**Reservada**:
-**Estado** de una **Obra** apalabrada con un interesado, pero cuya venta todavía no se cerró.
-
-**Vendida**:
-**Estado** de una **Obra** que ya tiene comprador. Se sigue mostrando en el sitio.
 
 **Consulta**:
 Un email de un interesado a la artista, normalmente sobre una **Obra** en particular. El precio se informa solo a través de una Consulta.

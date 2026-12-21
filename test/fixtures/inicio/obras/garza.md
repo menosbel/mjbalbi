@@ -6,7 +6,7 @@ fotos:
 medidas:
   alto: 40
   ancho: 30
-tecnica: óleo
+tecnica:
+  - óleo
 año: 2025
-estado: disponible
 ---

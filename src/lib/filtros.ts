@@ -2,7 +2,7 @@
 // combinación con alguna Obra es una vista estática de /obras/ con su propia URL
 // (/obras/tecnica/oleo/serie/marinas/); sin JS, los filtros son links comunes.
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { ETIQUETA_TECNICA, TECNICAS, type Tecnica } from './obras';
+import { formatTecnica, slugTecnica } from './obras';
 import { url } from './urls';
 
 type Obra = CollectionEntry<'obras'>;
@@ -10,12 +10,9 @@ type Serie = CollectionEntry<'series'>;
 
 /** Los filtros elegidos: a lo sumo uno por categoría. */
 export interface Seleccion {
-  tecnica?: Tecnica;
+  tecnica?: string;
   serie?: string;
 }
-
-/** Slug de una Técnica para la URL: 'acrílico' → 'acrilico'. */
-export const slugTecnica = (tecnica: Tecnica) => tecnica.normalize('NFD').replace(/\p{Diacritic}/gu, '');
 
 /** Los segmentos de la URL de una Selección, sin /obras/: 'tecnica/oleo/serie/marinas'. */
 export function rutaSeleccion({ tecnica, serie }: Seleccion) {
@@ -35,7 +32,7 @@ export function urlSeleccion(seleccion: Seleccion) {
 export const filtrarObras = <T extends Obra>(obras: readonly T[], { tecnica, serie }: Seleccion) =>
   obras.filter(
     (o) =>
-      (!tecnica || o.data.tecnica === tecnica) &&
+      (!tecnica || o.data.tecnica.includes(tecnica)) &&
       (!serie || o.data.serie?.id === serie),
   );
 
@@ -46,10 +43,17 @@ export async function seriesConObras(obras: readonly Obra[]) {
     .sort((a, b) => a.data.nombre.localeCompare(b.data.nombre, 'es'));
 }
 
+/** Las Técnicas que aparecen en las Obras: primero las más usadas; si empatan, por orden alfabético. */
+function tecnicasConObras(obras: readonly Obra[]) {
+  const cantidad = new Map<string, number>();
+  for (const o of obras) for (const t of new Set(o.data.tecnica)) cantidad.set(t, (cantidad.get(t) ?? 0) + 1);
+  return [...cantidad.keys()].sort((a, b) => cantidad.get(b)! - cantidad.get(a)! || a.localeCompare(b, 'es'));
+}
+
 /** Las opciones de cada categoría que tienen alguna Obra, en el orden en que se muestran. */
 function opciones(obras: readonly Obra[], series: Serie[]) {
   return {
-    tecnicas: TECNICAS.filter((t) => obras.some((o) => o.data.tecnica === t)),
+    tecnicas: tecnicasConObras(obras),
     series,
   };
 }
@@ -102,7 +106,7 @@ export async function filtrosGaleria(obras: readonly Obra[], actual: Seleccion =
   };
 
   const grupos: GrupoFiltros[] = [
-    { id: 'tecnica', titulo: 'Técnica', filtros: tecnicas.map((t) => filtro('tecnica', t, ETIQUETA_TECNICA[t])) },
+    { id: 'tecnica', titulo: 'Técnica', filtros: tecnicas.map((t) => filtro('tecnica', t, formatTecnica([t]))) },
     { id: 'serie', titulo: 'Serie', filtros: series.map((s) => filtro('serie', s.id, s.data.nombre)) },
   ];
   const activo = !actual.tecnica && !actual.serie;

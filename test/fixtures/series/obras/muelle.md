@@ -6,8 +6,8 @@ fotos:
 medidas:
   alto: 40
   ancho: 50
-tecnica: óleo
+tecnica:
+  - óleo
 año: 2018
-estado: disponible
 serie: marinas
 ---

@@ -9,11 +9,12 @@ medidas:
   alto: 60
   ancho: 80
   profundidad: 3
-tecnica: óleo
+tecnica:
+  - óleo
+  - acrílico
 soporte: lienzo
 año: 2024
 enmarcada: true
-estado: disponible
 ---
 
 El río Paraná a la hora en que el agua se vuelve cobre.

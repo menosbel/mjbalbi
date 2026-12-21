@@ -31,19 +31,11 @@ describe('Consulta por email', () => {
     assert.doesNotMatch(page.querySelector('main').text, /Consultar por/);
   });
 
-  test('una Obra Disponible consulta por esa obra, con el título en el asunto', () => {
+  test('consulta por esa obra, con el título en el asunto', () => {
     const c = consulta(site.page('/obras/atardecer-en-el-rio/'));
     assert.equal(c.texto, 'Consultar precio');
     assert.equal(c.para, 'balbij@gmail.com');
     assert.match(c.asunto, /Atardecer en el río/);
-  });
-
-  test('una Obra Vendida consulta por obras similares, referenciando la Obra', () => {
-    const c = consulta(site.page('/obras/sin-titulo-01/'));
-    assert.equal(c.texto, 'Consultar precio');
-    assert.equal(c.para, 'balbij@gmail.com');
-    assert.match(c.asunto, /similares/i);
-    assert.match(c.asunto, /Sin título/);
   });
 
   test('el botón de Consulta usa el color de acento', () => {
@@ -56,20 +48,20 @@ describe('Consulta por email', () => {
   });
 
   describe('con un título con tildes, espacios y símbolos', () => {
-    let reservada;
+    let otra;
     before(async () => {
-      reservada = await buildSite('consultas');
-      assert.ok(reservada.ok, reservada.output);
+      otra = await buildSite('consultas');
+      assert.ok(otra.ok, otra.output);
     });
 
-    test('una Obra Reservada consulta por esa obra', () => {
-      const c = consulta(reservada.page('/obras/manana-y-niebla/'));
+    test('consulta por esa obra', () => {
+      const c = consulta(otra.page('/obras/manana-y-niebla/'));
       assert.equal(c.texto, 'Consultar precio');
       assert.match(c.asunto, /Consulta por la obra/);
     });
 
     test('el asunto llega entero y bien codificado', () => {
-      const c = consulta(reservada.page('/obras/manana-y-niebla/'));
+      const c = consulta(otra.page('/obras/manana-y-niebla/'));
       assert.match(c.asunto, /Mañana & niebla: ¿50% gris\? #2/);
       // Solo un parámetro: ni & ni # del título cortan el mailto:.
       const query = c.href.slice(c.href.indexOf('?') + 1);

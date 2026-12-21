@@ -6,7 +6,7 @@ fotos:
 medidas:
   alto: 40
   ancho: 30
-tecnica: acrílico
+tecnica:
+  - acrílico
 año: 2022
-estado: vendida
 ---

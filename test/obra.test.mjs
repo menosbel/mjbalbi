@@ -41,7 +41,7 @@ describe('página de una Obra', () => {
     test('muestra medidas, Técnica, año y si está enmarcada', () => {
       assert.deepEqual(datos(page), {
         Medidas: '60 × 80 × 3 cm',
-        Técnica: 'Óleo',
+        Técnica: 'Óleo, acrílico',
         Año: '2024',
         Enmarcada: 'Sí',
       });
@@ -49,11 +49,6 @@ describe('página de una Obra', () => {
 
     test('muestra la descripción', () => {
       assert.match(page.querySelector('main').text, /el agua se vuelve cobre/);
-    });
-
-    test('no muestra su Estado', () => {
-      assert.equal(page.querySelector('main .estado'), null);
-      assert.doesNotMatch(page.querySelector('main').text, /Disponible/);
     });
 
     test('muestra todas las fotos, la principal primero, con su texto alternativo', () => {
@@ -114,16 +109,15 @@ describe('página de una Obra', () => {
       assert.equal(page.querySelector('h1')?.text.trim(), 'Sin título');
     });
 
-    test('muestra solo alto × ancho y omite enmarcada', () => {
+    test('sin medidas, el dato queda vacío; omite enmarcada', () => {
       assert.deepEqual(datos(page), {
-        Medidas: '30 × 30 cm',
+        Medidas: '',
         Técnica: 'Pastel',
         Año: '2019',
       });
     });
 
-    test('no muestra que está Vendida, pero sí "Consultar precio"', () => {
-      assert.equal(page.querySelector('main .estado'), null);
+    test('muestra "Consultar precio"', () => {
       assert.match(page.querySelector('main').text, /Consultar precio/);
     });
   });

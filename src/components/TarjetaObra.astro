@@ -1,11 +1,10 @@
 ---
 // Una Obra en el mosaico (galería, Serie, inicio): un figure con la foto principal
-// en su proporción original y, como figcaption, el título y el Estado; todo dentro
+// en su proporción original y, como figcaption, el título; todo dentro
 // de un link a su página. Con mouse, el figcaption aparece sobre la foto al pasar
 // por encima; en pantallas táctiles va debajo. Va dentro de un <li>.
 import type { CollectionEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
-import EtiquetaEstado from './EtiquetaEstado.astro';
 import { anchosResponsivos } from '../lib/imagenes';
 import { urlObra } from '../lib/urls';
 
@@ -16,7 +15,7 @@ interface Props {
 }
 
 const { obra, eager = false } = Astro.props;
-const { titulo, fotos, estado } = obra.data;
+const { titulo, fotos } = obra.data;
 const [foto] = fotos;
 // Columnas del mosaico: 1 en el celular, 2 desde 36rem, 3 desde 64rem.
 const SIZES = '(min-width: 64rem) 33vw, (min-width: 36rem) 50vw, 100vw';
@@ -38,7 +37,6 @@ const ANCHO_MAXIMO = 1200;
     />
     <figcaption>
       <h2>{titulo}</h2>
-      <EtiquetaEstado estado={estado} />
     </figcaption>
   </figure>
 </a>
@@ -80,7 +78,7 @@ const ANCHO_MAXIMO = 1200;
     text-underline-offset: 0.15em;
   }
 
-  /* Con mouse: solo la foto; título y Estado aparecen encima al pasar o enfocar. */
+  /* Con mouse: solo la foto; el título aparece encima al pasar o enfocar. */
   @media (hover: hover) {
     figcaption {
       position: absolute;
@@ -95,10 +93,6 @@ const ANCHO_MAXIMO = 1200;
     .tarjeta:hover figcaption,
     .tarjeta:focus-visible figcaption {
       opacity: 1;
-    }
-
-    figcaption :global(.estado) {
-      color: #fff;
     }
 
     .tarjeta:hover h2,

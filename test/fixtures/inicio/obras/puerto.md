@@ -6,8 +6,8 @@ fotos:
 medidas:
   alto: 40
   ancho: 30
-tecnica: óleo
+tecnica:
+  - óleo
 año: 2024
-estado: vendida
 destacada: true
 ---

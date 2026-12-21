@@ -6,8 +6,8 @@ fotos:
 medidas:
   alto: 40
   ancho: 50
-tecnica: acrílico
+tecnica:
+  - acrílico
 año: 2024
-estado: vendida
 serie: marinas
 ---

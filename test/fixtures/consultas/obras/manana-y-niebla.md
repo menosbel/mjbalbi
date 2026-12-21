@@ -6,9 +6,9 @@ fotos:
 medidas:
   alto: 40
   ancho: 50
-tecnica: acrílico
+tecnica:
+  - acrílico
 año: 2025
-estado: reservada
 ---
 
 Niebla sobre el campo.

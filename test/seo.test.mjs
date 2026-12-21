@@ -35,7 +35,7 @@ describe('SEO de todas las páginas', () => {
     assert.equal(canonicals.size, n, 'hay canonicals repetidos');
   });
 
-  test('las descriptions usan el vocabulario del glosario (Obra, Estado), no "pintura" ni "disponibilidad"', () => {
+  test('las descriptions usan el vocabulario del glosario (Obra), no "pintura" ni "disponibilidad"', () => {
     for (const path of site.pages()) {
       const description = meta(site.page(path), 'meta[name="description"]');
       assert.doesNotMatch(description, /disponibilidad|\bpinturas?\b/i, `${path}: ${description}`);
@@ -81,7 +81,7 @@ describe('SEO de todas las páginas', () => {
       image: meta(page, 'meta[property="og:image"]'),
       creator: { '@type': 'Person', name: 'María Julia Balbi' },
       artform: 'Pintura',
-      artMedium: 'Óleo',
+      artMedium: 'Óleo, acrílico',
       artworkSurface: 'Lienzo',
       height: cm(60),
       width: cm(80),
@@ -95,7 +95,7 @@ describe('SEO de todas las páginas', () => {
     const [obra] = jsonLd(site.page('/obras/sin-titulo-01/')).filter((d) => d['@type'] === 'VisualArtwork');
     assert.equal(obra.artMedium, 'Pastel');
     assert.equal(obra.dateCreated, '2019');
-    for (const campo of ['artworkSurface', 'depth', 'description']) {
+    for (const campo of ['artworkSurface', 'height', 'width', 'depth', 'description']) {
       assert.ok(!(campo in obra), `no debería tener ${campo}`);
     }
   });

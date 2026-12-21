@@ -6,14 +6,14 @@ fotos:
 medidas:
   alto: 60
   ancho: 40
-tecnica: óleo
+tecnica:
+  - óleo
 soporte: lienzo
 año: 2019
 enmarcada: false
-estado: reservada
 destacada: false
 ---
 
 Un estallido de fucsia y carmín que avanza sobre la claridad, como una flor que se abre.
 
-<!-- Datos de ejemplo: completar título, medidas, técnica, año, estado y descripción reales. -->
+<!-- Datos de ejemplo: completar título, medidas, técnicas, año y descripción reales. -->

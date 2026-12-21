@@ -12,7 +12,7 @@ const filtros = await filtrosGaleria(obras);
 
 <Base
   title="Obras"
-  description={`Galería de obras de ${siteConfig.artista}, con su técnica, medidas y Estado: disponible, reservada o vendida.`}
+  description={`Galería de obras de ${siteConfig.artista}, con su técnica y medidas.`}
   image={obras[0]?.data.fotos[0]}
 >
   <Galeria obras={obras} filtros={filtros} />

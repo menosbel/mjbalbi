@@ -2,14 +2,15 @@ import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { siteConfig } from '../site.config.mjs';
-import { ESTADOS, TECNICAS } from './lib/obras';
+import { conFotoPendiente } from './lib/foto-pendiente';
 import { globPorSlug } from './lib/slugs';
 
 const contentDir = (collection: string) => `${siteConfig.contentDir.replace(/\/+$/, '')}/${collection}`;
 
 // Cada Obra es `obras/<slug>.md` o `obras/<slug>/index.md`, con sus fotos al lado.
+// Una foto que falta o no carga se reemplaza por la foto genérica (lib/foto-pendiente).
 const obras = defineCollection({
-  loader: globPorSlug({ base: contentDir('obras'), coleccion: 'obras' }),
+  loader: conFotoPendiente(globPorSlug({ base: contentDir('obras'), coleccion: 'obras' })),
   schema: ({ image }) =>
     z.object({
       titulo: z.string().min(1),
@@ -21,16 +22,17 @@ const obras = defineCollection({
           }),
         )
         .min(1, 'La Obra necesita al menos una foto'),
-      medidas: z.object({
-        alto: z.number().positive(),
-        ancho: z.number().positive(),
-        profundidad: z.number().positive().optional(),
-      }),
-      tecnica: z.enum(TECNICAS),
+      medidas: z
+        .object({
+          alto: z.number().positive(),
+          ancho: z.number().positive(),
+          profundidad: z.number().positive().optional(),
+        })
+        .optional(),
+      tecnica: z.array(z.string().trim().toLowerCase().min(1)).min(1, 'La Obra necesita al menos una Técnica'),
       soporte: z.string().min(1).optional(),
       año: z.number().int(),
       enmarcada: z.boolean().optional(),
-      estado: z.enum(ESTADOS),
       destacada: z.boolean().default(false),
       serie: reference('series').optional(),
     }),

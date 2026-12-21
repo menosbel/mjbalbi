@@ -6,14 +6,14 @@ fotos:
 medidas:
   alto: 70
   ancho: 50
-tecnica: óleo
+tecnica:
+  - óleo
 soporte: lienzo
 año: 2019
 enmarcada: false
-estado: disponible
 destacada: true
 ---
 
 Una nube de color que parece encenderse desde adentro: los rosas y bordós se funden con naranjas y amarillos sobre un gris sereno.
 
-<!-- Datos de ejemplo: completar título, medidas, técnica, año, estado y descripción reales. -->
+<!-- Datos de ejemplo: completar título, medidas, técnicas, año y descripción reales. -->

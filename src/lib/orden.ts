@@ -1,18 +1,13 @@
 // Orden de las Obras en la galería, las páginas de Serie y el inicio (ver #4):
-// primero las Disponibles y Reservadas juntas, después las Vendidas; dentro de
-// cada grupo, de la más reciente a la más vieja, por año y, si empatan, por
-// orden de carga.
+// de la más reciente a la más vieja, por año y, si empatan, por orden de carga.
 import { execFileSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
-import type { Estado } from './obras';
 
 interface ObraOrdenable {
   id: string;
   filePath?: string;
-  data: { estado: Estado; año: number };
+  data: { año: number };
 }
-
-const grupo = (estado: Estado) => (estado === 'vendida' ? 1 : 0);
 
 /**
  * Una copia de las Obras en el orden de la galería. Sirve para cualquier
@@ -22,7 +17,6 @@ const grupo = (estado: Estado) => (estado === 'vendida' ? 1 : 0);
 export function ordenGaleria<T extends ObraOrdenable>(obras: readonly T[]): T[] {
   return [...obras].sort(
     (a, b) =>
-      grupo(a.data.estado) - grupo(b.data.estado) ||
       b.data.año - a.data.año ||
       momentoDeCarga(b) - momentoDeCarga(a) ||
       a.id.localeCompare(b.id),

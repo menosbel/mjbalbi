@@ -6,7 +6,8 @@ fotos:
 medidas:
   alto: 40
   ancho: 50
-tecnica: acrílico
+tecnica:
+  - acrílico
+  - serigrafía textil
 año: 2023
-estado: disponible
 ---

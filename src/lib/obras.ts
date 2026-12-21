@@ -2,33 +2,29 @@
 // visibles, los tipos de los datos de una Obra y consultas sobre listas de Obras.
 import type { CollectionEntry } from 'astro:content';
 
-export const TECNICAS = ['óleo', 'acrílico', 'pastel'] as const;
-export type Tecnica = (typeof TECNICAS)[number];
+/** La Técnica de una Obra (uno o más medios) en una línea: ['acrílico', 'óleo'] → 'Acrílico, óleo'. */
+export const formatTecnica = (tecnica: readonly string[]) => mayusculaInicial(tecnica.join(', '));
 
-export const ESTADOS = ['disponible', 'reservada', 'vendida'] as const;
-export type Estado = (typeof ESTADOS)[number];
-
-export const ETIQUETA_ESTADO: Record<Estado, string> = {
-  disponible: 'Disponible',
-  reservada: 'Reservada',
-  vendida: 'Vendida',
-};
-
-export const ETIQUETA_TECNICA: Record<Tecnica, string> = {
-  óleo: 'Óleo',
-  acrílico: 'Acrílico',
-  pastel: 'Pastel',
-};
+/** Slug de una Técnica para la URL: 'serigrafía textil' → 'serigrafia-textil'. */
+export const slugTecnica = (tecnica: string) =>
+  tecnica
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 
 // Tipos de los datos de una Obra, inferidos del esquema de contenido (content.config.ts).
 export type DatosObra = CollectionEntry<'obras'>['data'];
 /** { alto, ancho, profundidad? } en cm. */
-export type Medidas = DatosObra['medidas'];
+export type Medidas = NonNullable<DatosObra['medidas']>;
 /** { src: ImageMetadata, alt } */
 export type Foto = DatosObra['fotos'][number];
 
-/** "60 × 80 cm" o "60 × 80 × 3 cm" (alto × ancho × profundidad). */
-export function formatMedidas({ alto, ancho, profundidad }: Medidas) {
+/** "60 × 80 cm" o "60 × 80 × 3 cm" (alto × ancho × profundidad); "" si la Obra no tiene medidas. */
+export function formatMedidas(medidas?: Medidas) {
+  if (!medidas) return '';
+  const { alto, ancho, profundidad } = medidas;
   const partes = [alto, ancho, profundidad].filter((n) => n !== undefined);
   return `${partes.map(formatNumero).join(' × ')} cm`;
 }
@@ -36,7 +32,9 @@ export function formatMedidas({ alto, ancho, profundidad }: Medidas) {
 const formatNumero = (n: number) => n.toLocaleString('es-AR');
 
 /** El Soporte como se muestra: con mayúscula inicial ('lienzo' → 'Lienzo'). */
-export const formatSoporte = (soporte: string) => soporte.charAt(0).toLocaleUpperCase('es') + soporte.slice(1);
+export const formatSoporte = (soporte: string) => mayusculaInicial(soporte);
+
+const mayusculaInicial = (texto: string) => texto.charAt(0).toLocaleUpperCase('es') + texto.slice(1);
 
 interface ObraConDatos {
   data: { serie?: { id: string } };

@@ -31,6 +31,7 @@ for (const base of ['/mjbalbi', '']) {
         '/obras/',
         '/obras/atardecer-en-el-rio/',
         '/obras/sin-titulo-01/',
+        '/obras/tecnica/acrilico/',
         '/obras/tecnica/oleo/',
         '/obras/tecnica/pastel/',
         '/sobre-mi/',

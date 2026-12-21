@@ -16,9 +16,9 @@ describe('inicio /', () => {
       href: li.querySelector('a')?.getAttribute('href'),
     }));
     assert.deepEqual(destacadas, [
+      { titulo: 'Puerto', href: '/mjbalbi/obras/puerto/' },
       { titulo: 'Cerros', href: '/mjbalbi/obras/cerros/' },
       { titulo: 'Bruma', href: '/mjbalbi/obras/bruma/' },
-      { titulo: 'Puerto', href: '/mjbalbi/obras/puerto/' },
     ]);
   });
 

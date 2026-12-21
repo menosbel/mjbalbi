@@ -6,8 +6,8 @@ fotos:
 medidas:
   alto: 40
   ancho: 50
-tecnica: pastel
+tecnica:
+  - pastel
 año: 2022
-estado: reservada
 serie: marinas
 ---

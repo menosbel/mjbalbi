@@ -24,20 +24,16 @@ describe('galería /obras/', () => {
     assert.deepEqual(hrefs.sort(), ['/mjbalbi/obras/atardecer-en-el-rio/', '/mjbalbi/obras/sin-titulo-01/']);
   });
 
-  test('cada Obra muestra su foto principal con texto alternativo, su título y su Estado', () => {
+  test('cada Obra muestra su foto principal con texto alternativo y su título', () => {
     const vistas = items(page).map((li) => ({
       alt: li.querySelector('img')?.getAttribute('alt'),
       titulo: li.querySelector('h2')?.text.trim(),
-      estado: li.querySelector('.estado')?.text.trim(),
     }));
     assert.deepEqual(vistas, [
-      {
-        alt: 'Un río ancho bajo un cielo naranja, con la orilla en sombra',
-        titulo: 'Atardecer en el río',
-        estado: 'Disponible',
-      },
-      { alt: 'Manchas oscuras superpuestas sobre fondo negro', titulo: 'Sin título', estado: 'Vendida' },
+      { alt: 'Un río ancho bajo un cielo naranja, con la orilla en sombra', titulo: 'Atardecer en el río' },
+      { alt: 'Manchas oscuras superpuestas sobre fondo negro', titulo: 'Sin título' },
     ]);
+    assert.equal(page.querySelector('main .estado'), null, 'no hay Estado');
   });
 
   test('las fotos vienen en varios tamaños y existen en el build', () => {
@@ -70,26 +66,24 @@ describe('galería /obras/', () => {
 });
 
 describe('orden de la galería', () => {
-  test('primero Disponibles y Reservadas juntas, de la más reciente a la más vieja; Vendidas al final', async () => {
+  test('de la más reciente a la más vieja', async () => {
     const site = await buildSite('galeria-orden');
     assert.ok(site.ok, site.output);
-    const orden = items(site.page('/obras/')).map(
-      (li) => `${li.querySelector('h2').text.trim()} (${li.querySelector('.estado').text.trim()})`,
-    );
+    const orden = items(site.page('/obras/')).map((li) => li.querySelector('h2').text.trim());
     assert.deepEqual(orden, [
-      'Delta (Disponible)', // 2024
-      'Cerros (Reservada)', // 2023
-      'Faro (Reservada)', // 2021
-      'Bruma (Disponible)', // 2020
-      'Alba (Vendida)', // 2025
-      'Garza (Vendida)', // 2022
-      'Estero (Vendida)', // 2018
+      'Alba', // 2025
+      'Delta', // 2024
+      'Cerros', // 2023
+      'Garza', // 2022
+      'Faro', // 2021
+      'Bruma', // 2020
+      'Estero', // 2018
     ]);
   });
 
   test('si el año empata, va primero la cargada más recientemente (la que se agregó después a git)', async () => {
     // Content in its own git repo: "cerros" committed first, then "alba", and
-    // "bruma" not committed yet. Same year and Estado, so only the load order decides.
+    // "bruma" not committed yet. Same year, so only the load order decides.
     const dir = mkdtempSync(join(tmpdir(), 'mjbalbi-carga-'));
     const obras = join(dir, 'obras');
     mkdirSync(obras);
@@ -123,7 +117,7 @@ describe('orden de la galería', () => {
 
 const fixtures = fileURLToPath(new URL('./fixtures/', import.meta.url));
 
-/** An available Obra from 2024 whose title is its slug. */
+/** An Obra from 2024 whose title is its slug. */
 const obra = (slug) => `---
 titulo: ${slug}
 fotos:
@@ -132,8 +126,8 @@ fotos:
 medidas:
   alto: 40
   ancho: 30
-tecnica: óleo
+tecnica:
+  - óleo
 año: 2024
-estado: disponible
 ---
 `;

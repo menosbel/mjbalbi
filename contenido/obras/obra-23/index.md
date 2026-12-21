@@ -6,14 +6,14 @@ fotos:
 medidas:
   alto: 60
   ancho: 80
-tecnica: óleo
+tecnica:
+  - óleo
 soporte: lienzo
 año: 2019
 enmarcada: false
-estado: disponible
 destacada: false
 ---
 
 Un recorrido por el espectro: del rojo encendido al azul profundo, con el verde y el amarillo como frontera.
 
-<!-- Datos de ejemplo: completar título, medidas, técnica, año, estado y descripción reales. -->
+<!-- Datos de ejemplo: completar título, medidas, técnicas, año y descripción reales. -->

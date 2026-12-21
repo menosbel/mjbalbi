@@ -25,12 +25,12 @@ describe('página de una Serie', () => {
     assert.deepEqual(obrasEnlazadas(site.page('/series/retratos/')), ['/obras/rostro/']);
   });
 
-  test('muestra sus Obras en el orden de la galería: Disponibles y Reservadas de la más nueva a la más vieja, Vendidas al final', () => {
+  test('muestra sus Obras en el orden de la galería: de la más nueva a la más vieja', () => {
     assert.deepEqual(obrasEnlazadas(site.page('/series/marinas/')), [
-      '/obras/faro/', // reservada, 2022
-      '/obras/ola/', // disponible, 2020
-      '/obras/muelle/', // disponible, 2018
-      '/obras/puerto/', // vendida, 2024
+      '/obras/puerto/', // 2024
+      '/obras/faro/', // 2022
+      '/obras/ola/', // 2020
+      '/obras/muelle/', // 2018
     ]);
   });
 });

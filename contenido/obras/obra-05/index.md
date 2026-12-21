@@ -6,14 +6,14 @@ fotos:
 medidas:
   alto: 80
   ancho: 100
-tecnica: acrílico
+tecnica:
+  - acrílico
 soporte: lienzo
 año: 2019
 enmarcada: false
-estado: disponible
 destacada: false
 ---
 
 El cielo de la tarde se vuelve líquido: la pintura chorrea y una luz blanca cae sobre el horizonte rosado.
 
-<!-- Datos de ejemplo: completar título, medidas, técnica, año, estado y descripción reales. -->
+<!-- Datos de ejemplo: completar título, medidas, técnicas, año y descripción reales. -->

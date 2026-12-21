@@ -58,15 +58,7 @@ describe('contraste', () => {
         }
       });
 
-      // La etiqueta de Estado solo está en la galería, no en la ficha de la Obra.
-      test('Disponible usa el acento; Reservada y Vendida un color más tenue que el secundario, sin opacidad', { skip: ruta !== '/obras/' }, () => {
-        assert.match(declaraciones(reglas, '.estado-disponible'), /color:\s*var\(--color-acento\)/);
-        for (const estado of ['reservada', 'vendida']) {
-          const cuerpo = declaraciones(reglas, `.estado-${estado}`);
-          assert.match(cuerpo, /color:\s*var\(--color-tenue\)/);
-          assert.doesNotMatch(cuerpo, /opacity/);
-        }
-        assert.doesNotMatch(declaraciones(reglas, '.estado'), /opacity/);
+      test('el tenue contrasta menos que el secundario', () => {
         const fondo = colores['--color-fondo'];
         assert.ok(
           contraste(colores['--color-tenue'], fondo) < contraste(colores['--color-secundario'], fondo),

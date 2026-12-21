@@ -3,7 +3,7 @@
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import { siteConfig } from '../../site.config.mjs';
-import { ETIQUETA_TECNICA, formatMedidas, formatSoporte, type DatosObra, type Foto } from './obras';
+import { formatMedidas, formatSoporte, formatTecnica, type DatosObra, type Foto } from './obras';
 import { urlObra } from './urls';
 
 /** URL absoluta de una ruta que ya incluye el base path (url(), Astro.url.pathname, getImage().src). */
@@ -36,8 +36,9 @@ type FichaObra = Pick<DatosObra, 'titulo' | 'tecnica' | 'soporte' | 'medidas' | 
 
 /** "Atardecer en el río, de María Julia Balbi. Óleo sobre lienzo, 60 × 80 × 3 cm, 2024. <descripción>" */
 export function descripcionObra({ titulo, tecnica, soporte, medidas, año }: FichaObra, cuerpo?: string) {
-  const tecnicaYSoporte = ETIQUETA_TECNICA[tecnica] + (soporte ? ` sobre ${soporte}` : '');
-  const ficha = `${titulo}, de ${siteConfig.artista}. ${tecnicaYSoporte}, ${formatMedidas(medidas)}, ${año}.`;
+  const tecnicaYSoporte = formatTecnica(tecnica) + (soporte ? ` sobre ${soporte}` : '');
+  const datos = [tecnicaYSoporte, formatMedidas(medidas), año].filter(Boolean).join(', ');
+  const ficha = `${titulo}, de ${siteConfig.artista}. ${datos}.`;
   const texto = textoPlano(cuerpo);
   return texto ? `${ficha} ${texto}` : ficha;
 }
@@ -73,11 +74,10 @@ export function jsonLdObra(
     image: imagen,
     creator: { '@type': 'Person', name: siteConfig.artista },
     artform: 'Pintura',
-    artMedium: ETIQUETA_TECNICA[tecnica],
+    artMedium: formatTecnica(tecnica),
     ...(soporte && { artworkSurface: formatSoporte(soporte) }),
-    height: cm(medidas.alto),
-    width: cm(medidas.ancho),
-    ...(medidas.profundidad !== undefined && { depth: cm(medidas.profundidad) }),
+    ...(medidas && { height: cm(medidas.alto), width: cm(medidas.ancho) }),
+    ...(medidas?.profundidad !== undefined && { depth: cm(medidas.profundidad) }),
     dateCreated: String(año),
     ...(descripcion && { description: descripcion }),
   };

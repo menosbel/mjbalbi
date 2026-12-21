@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { before, describe, test } from 'node:test';
 import { buildSite, reglasCss } from './harness.mjs';
 
-// Fixture "series" (el Estado solo decide el orden):
-//   faro    pastel    reservada  2022  Marinas
-//   muelle  óleo      disponible 2018  Marinas
-//   ola     óleo      disponible 2020  Marinas
-//   puerto  acrílico  vendida    2024  Marinas
-//   rostro  óleo      disponible 2021  Retratos
-//   suelta  acrílico  disponible 2023  (sin Serie)
+// Fixture "series":
+//   faro    pastel                       2022  Marinas
+//   muelle  óleo                         2018  Marinas
+//   ola     óleo                         2020  Marinas
+//   puerto  acrílico                     2024  Marinas
+//   rostro  óleo                         2021  Retratos
+//   suelta  acrílico, serigrafía textil  2023  (sin Serie)
 
 /** Filter links of the gallery: [{ texto, href }]. */
 const filtros = (page) =>
@@ -46,15 +46,17 @@ describe('filtros de la galería por Técnica y Serie, combinables', () => {
       { texto: 'Óleo', href: '/mjbalbi/obras/tecnica/oleo/' },
       { texto: 'Acrílico', href: '/mjbalbi/obras/tecnica/acrilico/' },
       { texto: 'Pastel', href: '/mjbalbi/obras/tecnica/pastel/' },
+      { texto: 'Serigrafía textil', href: '/mjbalbi/obras/tecnica/serigrafia-textil/' },
       { texto: 'Marinas', href: '/mjbalbi/obras/serie/marinas/' },
       { texto: 'Retratos', href: '/mjbalbi/obras/serie/retratos/' },
     ]);
   });
 
-  test('los filtros están agrupados en Técnica y Serie, cada grupo rotulado; no hay filtro por Estado', () => {
+  test('los filtros están agrupados en Técnica y Serie, cada grupo rotulado', () => {
     const g = grupos(site.page('/obras/'));
     assert.deepEqual(Object.keys(g), ['Técnica', 'Serie']);
-    assert.deepEqual(g['Técnica'].map((f) => f.texto), ['Óleo', 'Acrílico', 'Pastel']);
+    // Las Técnicas salen del contenido: primero las más usadas, si empatan por orden alfabético.
+    assert.deepEqual(g['Técnica'].map((f) => f.texto), ['Óleo', 'Acrílico', 'Pastel', 'Serigrafía textil']);
     assert.deepEqual(g['Serie'].map((f) => f.texto), ['Marinas', 'Retratos']);
   });
 
@@ -71,16 +73,21 @@ describe('filtros de la galería por Técnica y Serie, combinables', () => {
 
   test('un solo filtro deja solo sus Obras, en el orden de la galería', () => {
     assert.deepEqual(obras(site.page('/obras/tecnica/oleo/')), [
-      '/mjbalbi/obras/rostro/', // disponible, 2021
-      '/mjbalbi/obras/ola/', // disponible, 2020
-      '/mjbalbi/obras/muelle/', // disponible, 2018
+      '/mjbalbi/obras/rostro/', // 2021
+      '/mjbalbi/obras/ola/', // 2020
+      '/mjbalbi/obras/muelle/', // 2018
     ]);
     assert.deepEqual(obras(site.page('/obras/serie/marinas/')), [
-      '/mjbalbi/obras/faro/', // reservada, 2022
-      '/mjbalbi/obras/ola/', // disponible, 2020
-      '/mjbalbi/obras/muelle/', // disponible, 2018
-      '/mjbalbi/obras/puerto/', // vendida, 2024
+      '/mjbalbi/obras/puerto/', // 2024
+      '/mjbalbi/obras/faro/', // 2022
+      '/mjbalbi/obras/ola/', // 2020
+      '/mjbalbi/obras/muelle/', // 2018
     ]);
+  });
+
+  test('una Obra con varias Técnicas aparece en el filtro de cada una', () => {
+    assert.deepEqual(obras(site.page('/obras/tecnica/serigrafia-textil/')), ['/mjbalbi/obras/suelta/']);
+    assert.deepEqual(obras(site.page('/obras/tecnica/acrilico/')), ['/mjbalbi/obras/puerto/', '/mjbalbi/obras/suelta/']);
   });
 
   test('los filtros se combinan: quedan las Obras que cumplen todos', () => {
@@ -133,7 +140,6 @@ describe('filtros de la galería por Técnica y Serie, combinables', () => {
     const vistas = site.pages().filter((p) => /^\/obras\/(tecnica|serie)\//.test(p));
     assert.ok(vistas.includes('/obras/tecnica/acrilico/serie/marinas/'));
     assert.ok(!vistas.includes('/obras/tecnica/pastel/serie/retratos/'));
-    assert.ok(!site.pages().some((p) => p.includes('/estado/')), 'no hay vistas por Estado');
     for (const vista of vistas) assert.ok(obras(site.page(vista)).length > 0, `${vista} está vacía`);
   });
 

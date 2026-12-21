@@ -69,15 +69,16 @@ fotos:                    # al menos una; la primera es la principal
     alt: Un río ancho bajo un cielo naranja   # obligatorio
   - src: ./detalle.jpg
     alt: Detalle de las pinceladas del agua
-medidas:                  # en cm
+medidas:                  # opcional, en cm; sin medidas el dato queda vacío
   alto: 60
   ancho: 80
   profundidad: 3          # opcional
-tecnica: óleo             # óleo | acrílico | pastel
+tecnica:                  # uno o más medios, en minúsculas
+  - óleo
+  - acrílico
 soporte: lienzo           # opcional
 año: 2024
 enmarcada: true           # opcional
-estado: disponible        # disponible | reservada | vendida
 destacada: false          # opcional, por defecto false
 serie: marinas            # opcional: el slug de una Serie
 ---
@@ -85,10 +86,13 @@ serie: marinas            # opcional: el slug de una Serie
 La descripción de la Obra va acá, en Markdown.
 ```
 
-Si falta un campo obligatorio, una foto no tiene `alt`, la **Técnica** o el
-**Estado** no existen o dos **Obras** tienen el mismo slug, el build falla y el
+Si falta un campo obligatorio, una foto no tiene `alt`, la **Obra** no tiene
+ninguna **Técnica** o dos **Obras** tienen el mismo slug, el build falla y el
 mensaje dice qué corregir. El precio no se carga: el sitio siempre dice
 "Consultar precio".
+
+Si el archivo de una foto todavía no está (o no es una imagen), el sitio muestra
+una foto genérica (`src/assets/foto-pendiente.jpg`) y el build avisa qué foto falta.
 
 ## Cargar una Serie
 

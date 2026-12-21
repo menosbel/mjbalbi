@@ -6,8 +6,8 @@ fotos:
 medidas:
   alto: 40
   ancho: 30
-tecnica: pastel
+tecnica:
+  - pastel
 año: 2020
-estado: disponible
 destacada: true
 ---
