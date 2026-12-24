@@ -56,8 +56,8 @@ contenido/obras/atardecer-en-el-rio/
 
 El nombre de la carpeta es el slug, es decir, la URL de la **Obra**
 (`/obras/atardecer-en-el-rio/`). Se arma con el título en minúsculas, sin tildes y con
-guiones. Si el título se repite, se agrega `-02`, `-03`… Las "Sin título" se numeran
-siempre: `sin-titulo-01`, `sin-titulo-02`… Una vez publicado, el slug no se cambia.
+guiones. Si el título se repite, se agrega `-02`, `-03`… Las "Sin título" llevan el año:
+`sin-titulo-2026`; si hay más de una ese año, se numeran: `sin-titulo-2008-1`, `sin-titulo-2008-2`… Una vez publicado, el slug no se cambia.
 También se puede usar un solo archivo (`contenido/obras/<slug>.md`) con las fotos en
 la misma carpeta.
 
